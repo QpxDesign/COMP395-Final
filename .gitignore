@@ -1,0 +1,4 @@
+data/fonts/*
+data/snapshots/*
+data/tests/*
+**/.DS_Store

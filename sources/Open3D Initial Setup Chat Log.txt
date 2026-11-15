@@ -1,0 +1,519 @@
+ME:
+open3d.visualization.rendering.Open3DScene example
+
+GOOGLE GEMINI:
+Here is a complete Python code example showing how to use open3d.visualization.rendering.Open3DScene with Open3D's new GUI and rendering API (open3d.visualization.gui and open3d.visualization.rendering). [1] (https://github.com/isl-org/Open3D/issues/2869)
+
+Example Code
+
+python
+import numpy as np
+import open3d as o3d
+import open3d.visualization.gui as gui
+import open3d.visualization.rendering as rendering
+
+
+def main():
+    # 1. Initialize the Open3D GUI application
+    gui.Application.instance.initialize()
+
+    # 2. Create a window and add a SceneWidget
+    window = gui.Application.instance.create_window(
+        "Open3DScene Example", width=1024, height=768
+    )
+    widget = gui.SceneWidget()
+    window.add_child(widget)
+
+    # 3. Create the Open3DScene and attach it to the widget
+    scene = rendering.Open3DScene(window.renderer)
+    widget.scene = scene
+
+    # Optional: Set background color and lighting
+    scene.set_background([0.1, 0.1, 0.1, 1.0])  # Dark gray background
+    scene.show_axes(True)
+
+    # 4. Create sample geometries (e.g., a coordinate frame and a mesh)
+    coordinate_frame = o3d.geometry.TriangleMesh.create_coordinate_frame(size=1.0)
+    sphere = o3d.geometry.TriangleMesh.create_sphere(radius=0.5)
+    sphere.compute_vertex_normals()
+
+    # Create a material record for PBR (Physically Based Rendering)
+    mat = rendering.MaterialRecord()
+    mat.shader = "defaultLit"
+    mat.base_color = [0.0, 0.6, 1.0, 1.0]  # Blue-ish color
+
+    # 5. Add geometries to the Open3DScene
+    scene.add_geometry("coordinate_frame", coordinate_frame, rendering.MaterialRecord())
+    scene.add_geometry("sphere", sphere, mat)
+
+    # 6. Set up the camera to look at the bounding box of the scene
+    bounds = scene.bounding_box
+    widget.setup_camera(60, bounds, bounds.get_center())
+
+    # 7. Run the GUI event loop
+    gui.Application.instance.run()
+
+
+if __name__ == "__main__":
+    main()
+Use code with caution.
+
+Key Components
+
+• gui.Application: Manages the native application lifecycle and window creation.
+• gui.SceneWidget: A widget container that hosts an Open3DScene inside the GUI window.
+• rendering.Open3DScene: The high-level scene container where 3D geometries, materials, and lights are registered and managed.
+• rendering.MaterialRecord: Defines surface properties (such as defaultLit, unlit, or defaultUnlitGradient shaders and base colors). [1] (https://www.open3d.org/docs/0.13.0/python_api/open3d.visualization.rendering.Open3DScene.html), [2] (https://www.open3d.org/docs/latest/python_api/open3d.visualization.rendering.html), [3] (https://github.com/isl-org/Open3D/issues/2869)
+You can find more detailed documentation on the official Open3D Open3DScene API Reference. [1] (https://www.open3d.org/docs/latest/python_api/open3d.visualization.rendering.Open3DScene.html)
+If you'd like, let me know:
+• Are you trying to render to an offscreen image or display an interactive GUI window?
+• Do you need to update or animate geometries in a loop?
+
+ME: rotate that camera
+GOOGLE GEMINI:
+To rotate the camera in Open3DScene, use widget.look_at(center, eye, up) to update its position on a timer or background thread.
+
+Updated Code Example
+
+This example uses gui.Application.instance.post_to_main_thread() from a background thread to smoothly orbit the camera around the scene center.
+python
+import math
+import threading
+import time
+import open3d as o3d
+import open3d.visualization.gui as gui
+import open3d.visualization.rendering as rendering
+
+
+def main():
+    gui.Application.instance.initialize()
+    window = gui.Application.instance.create_window(
+        "Rotate Camera Example", width=1024, height=768
+    )
+    widget = gui.SceneWidget()
+    window.add_child(widget)
+
+    scene = rendering.Open3DScene(window.renderer)
+    widget.scene = scene
+    scene.set_background([0.1, 0.1, 0.1, 1.0])
+    scene.show_axes(True)
+
+    # Create sample geometry
+    sphere = o3d.geometry.TriangleMesh.create_sphere(radius=0.5)
+    sphere.compute_vertex_normals()
+    mat = rendering.MaterialRecord()
+    mat.shader = "defaultLit"
+    mat.base_color = [0.0, 0.6, 1.0, 1.0]
+    scene.add_geometry("sphere", sphere, mat)
+
+    # Initial camera setup
+    bounds = scene.bounding_box
+    center = bounds.get_center()
+    widget.setup_camera(60, bounds, center)
+
+    # Flag to stop the background thread cleanly on window close
+    is_running = True
+
+    def on_close():
+        nonlocal is_running
+        is_running = False
+        return True
+
+    window.set_on_close(on_close)
+
+    # Background thread to update camera angle
+    def animate_camera():
+        angle = 0.0
+        radius = 2.5
+        while is_running:
+            angle += 0.03
+            # Calculate new camera position on the XZ plane
+            eye = [
+                center[0] + radius * math.sin(angle),
+                center[1] + 1.0,  # Slight vertical elevation
+                center[2] + radius * math.cos(angle),
+            ]
+            up = [0.0, 1.0, 0.0]
+
+            # Camera updates must run on the main GUI thread
+            def update():
+                if is_running:
+                    widget.look_at(center, eye, up)
+
+            gui.Application.instance.post_to_main_thread(window, update)
+            time.sleep(0.016)  # ~60 FPS
+
+    threading.Thread(target=animate_camera, daemon=True).start()
+    gui.Application.instance.run()
+
+
+if __name__ == "__main__":
+    main()
+Use code with caution.
+
+Key Methods Used
+
+• widget.look_at(center, eye, up): Places the camera at eye, points it at center, and aligns the top of the frame with the up vector.
+• gui.Application.instance.post_to_main_thread(): Safely schedules GUI and camera updates from a background loop without freezing the window.
+• window.set_on_close(): Stops the animation thread cleanly when you close the window.
+If you'd like to refine this behavior, let me know:
+• Do you want to rotate the camera via keyboard/mouse input instead of an automatic loop?
+• Are you trying to save the rotation frames as a video or offscreen images?
+
+ME: instead of opening gui just save as image
+GOOGLE GEMINI:
+To render without opening a GUI window and save the frames directly as .png files, replace gui.Application and gui.SceneWidget with rendering.OffscreenRenderer.
+
+Offscreen Rendering Code Example
+
+python
+import math
+import open3d as o3d
+import open3d.visualization.rendering as rendering
+
+
+def main():
+    width, height = 1024, 768
+
+    # 1. Create an OffscreenRenderer instead of a GUI window
+    renderer = rendering.OffscreenRenderer(width, height)
+
+    # 2. Configure the scene directly through renderer.scene
+    scene = renderer.scene
+    scene.set_background([0.1, 0.1, 0.1, 1.0])
+    scene.show_axes(True)
+
+    # Create sample geometry
+    sphere = o3d.geometry.TriangleMesh.create_sphere(radius=0.5)
+    sphere.compute_vertex_normals()
+
+    mat = rendering.MaterialRecord()
+    mat.shader = "defaultLit"
+    mat.base_color = [0.0, 0.6, 1.0, 1.0]
+    scene.add_geometry("sphere", sphere, mat)
+
+    # 3. Initial camera setup
+    bounds = scene.bounding_box
+    center = bounds.get_center()
+    renderer.setup_camera(60, bounds, center)
+
+    # 4. Rotate camera and save frames to PNG
+    num_frames = 36
+    radius = 2.5
+
+    for i in range(num_frames):
+        angle = (2 * math.pi * i) / num_frames
+        eye = [
+            center + radius * math.sin(angle),
+            center + 1.0,
+            center + radius * math.cos(angle),
+        ]
+        up = [0.0, 1.0, 0.0]
+
+        # Move the camera on the offscreen renderer
+        renderer.setup_camera(60.0, center, eye, up)
+
+        # Render to an Open3D Image and write to disk
+        img = renderer.render_to_image()
+        filename = f"frame_{i:03d}.png"
+        o3d.io.write_image(filename, img)
+        print(f"Saved {filename}")
+
+
+if __name__ == "__main__":
+    main()
+Use code with caution.
+
+Key Differences for Headless Rendering
+
+• rendering.OffscreenRenderer(width, height): Initializes an offscreen rendering context and automatically creates an Open3DScene accessible via renderer.scene.
+• renderer.setup_camera(fov, center, eye, up): Positions and aims the camera on the offscreen renderer using the four-argument overload.
+• renderer.render_to_image(): Captures the current view into an o3d.geometry.Image object, which you can save with o3d.io.write_image().
+Note: On headless Linux servers without a display, you may need to ensure Open3D is compiled with headless EGL/OSMesa support or run the script with xvfb-run.
+If you'd like to extend this script, I can show you how to:
+• Combine the saved .png frames into an MP4 video or GIF directly in Python
+• Render a depth map alongside the RGB image
+
+ME: use image instead of sphere
+GOOGLE GEMINI:
+To display a 2D image inside an Open3DScene, create a flat 3D quad (TriangleMesh) with UV coordinates and apply your image as an albedo_img texture on a MaterialRecord.
+Also, in the camera loop, make sure to index center[0], center[1], and center[2] individually when calculating eye.
+
+Textured Image Quad Code Example
+
+python
+import math
+import numpy as np
+import open3d as o3d
+import open3d.visualization.rendering as rendering
+
+
+def create_textured_quad(image_path, width=1.0, height=1.0):
+    # Create a vertical flat plane centered at the origin (facing +Z)
+    hw, hh = width / 2.0, height / 2.0
+    vertices = np.array([
+        [-hw, -hh, 0.0],  # Bottom-left
+        [ hw, -hh, 0.0],  # Bottom-right
+        [ hw,  hh, 0.0],  # Top-right
+        [-hw,  hh, 0.0],  # Top-left
+    ], dtype=np.float64)
+
+    # Two triangles forming the quad (front and back faces so it's visible from behind)
+    triangles = np.array([, [0, 2, 3],  # Front (+Z), [0, 3, 2],  # Back (-Z)
+    ], dtype=np.int32)
+
+    mesh = o3d.geometry.TriangleMesh()
+    mesh.vertices = o3d.utility.Vector3dVector(vertices)
+    mesh.triangles = o3d.utility.Vector3iVector(triangles)
+    mesh.compute_vertex_normals()
+
+    # Assign UV coordinates per triangle vertex (3 UVs per triangle)
+    uv_coords = np.array([
+        [0.0, 1.0], [1.0, 1.0], [1.0, 0.0],  # Front tri 1
+        [0.0, 1.0], [1.0, 0.0], [0.0, 0.0],  # Front tri 2
+        [0.0, 1.0], [1.0, 0.0], [1.0, 1.0],  # Back tri 1
+        [0.0, 1.0], [0.0, 0.0], [1.0, 0.0],  # Back tri 2
+    ], dtype=np.float64)
+    mesh.triangle_uvs = o3d.utility.Vector2dVector(uv_coords)
+
+    # Load the image and attach it to an unlit material
+    img = o3d.io.read_image(image_path)
+    mat = rendering.MaterialRecord()
+    mat.shader = "defaultUnlit"  # Shows exact image colors without lighting shadows
+    mat.albedo_img = img
+
+    return mesh, mat
+
+
+def main():
+    width, height = 1024, 768
+    renderer = rendering.OffscreenRenderer(width, height)
+
+    scene = renderer.scene
+    scene.set_background([0.1, 0.1, 0.1, 1.0])
+    scene.show_axes(True)
+
+    # Load your image onto a 3D plane (adjust width/height to match aspect ratio)
+    image_mesh, image_mat = create_textured_quad("input_image.png", width=1.6, height=0.9)
+    scene.add_geometry("image_plane", image_mesh, image_mat)
+
+    # Initial camera setup
+    bounds = scene.bounding_box
+    center = bounds.get_center()
+
+    # Rotate camera around the image plane and save frames
+    num_frames = 36
+    radius = 2.5
+
+    for i in range(num_frames):
+        angle = (2 * math.pi * i) / num_frames
+        eye = [
+            center[0] + radius * math.sin(angle),
+            center[1] + 0.5,
+            center[2] + radius * math.cos(angle),
+        ]
+        up = [0.0, 1.0, 0.0]
+
+        renderer.setup_camera(60.0, center, eye, up)
+
+        img = renderer.render_to_image()
+        filename = f"frame_{i:03d}.png"
+        o3d.io.write_image(filename, img)
+        print(f"Saved {filename}")
+
+
+if __name__ == "__main__":
+    main()
+Use code with caution.
+
+Key Changes Made
+
+• mesh.triangle_uvs: Open3D requires UV texture coordinates mapped per triangle corner (3 entries per triangle) rather than per vertex.
+• mat.shader = "defaultUnlit": Renders the image at its original brightness and colors without darkening when viewed at steep angles.
+• Double-sided triangles: Adding reversed triangle indices ensures the image remains visible when the camera orbits behind the plane instead of disappearing from backface culling.
+If you'd like to customize this further, let me know:
+• Do you want to automatically calculate the quad dimensions from your image's pixel resolution?
+• Are you displaying multiple images or RGB-D point clouds in the same scene?
+
+Get more tailored responses
+
+Ask AI Mode to remember things about you for more helpful responses
+Learn more
+
+ME: from yy = o3d.geometry.Image(y)
+GOOGLE GEMINI:
+To use an o3d.geometry.Image object (yy = o3d.geometry.Image(y)) directly instead of reading from a file path, pass yy straight to mat.albedo_img. You can also extract the image's pixel dimensions from np.asarray(yy) to automatically size the 3D plane to the exact aspect ratio.
+
+Updated Code Example
+
+python
+import math
+import numpy as np
+import open3d as o3d
+import open3d.visualization.rendering as rendering
+
+
+def create_textured_quad(o3d_image, height=1.0):
+    # Extract dimensions from the o3d.geometry.Image to keep the aspect ratio
+    img_np = np.asarray(o3d_image)
+    img_h, img_w = img_np.shape[:2]
+    aspect_ratio = img_w / float(img_h)
+    width = height * aspect_ratio
+
+    # Create a vertical flat plane centered at the origin
+    hw, hh = width / 2.0, height / 2.0
+    vertices = np.array([
+        [-hw, -hh, 0.0],  # 0: Bottom-left
+        [ hw, -hh, 0.0],  # 1: Bottom-right
+        [ hw,  hh, 0.0],  # 2: Top-right
+        [-hw,  hh, 0.0],  # 3: Top-left
+    ], dtype=np.float64)
+
+    # Front (+Z) and back (-Z) triangles so the image is visible from both sides
+    triangles = np.array([, [0, 2, 3],  # Front (+Z), [0, 3, 2],  # Back (-Z)
+    ], dtype=np.int32)
+
+    mesh = o3d.geometry.TriangleMesh()
+    mesh.vertices = o3d.utility.Vector3dVector(vertices)
+    mesh.triangles = o3d.utility.Vector3iVector(triangles)
+    mesh.compute_vertex_normals()
+
+    # Assign UV coordinates per triangle corner (3 UVs per triangle)
+    uv_coords = np.array([
+        [0.0, 1.0], [1.0, 1.0], [1.0, 0.0],  # Front tri 1
+        [0.0, 1.0], [1.0, 0.0], [0.0, 0.0],  # Front tri 2
+        [0.0, 1.0], [1.0, 0.0], [1.0, 1.0],  # Back tri 1
+        [0.0, 1.0], [0.0, 0.0], [1.0, 0.0],  # Back tri 2
+    ], dtype=np.float64)
+    mesh.triangle_uvs = o3d.utility.Vector2dVector(uv_coords)
+
+    # Attach the existing o3d.geometry.Image directly to the material
+    mat = rendering.MaterialRecord()
+    mat.shader = "defaultUnlit"
+    mat.albedo_img = o3d_image
+
+    return mesh, mat
+
+
+def main():
+    # Example NumPy array 'y' (H x W x 3, uint8) converted to o3d.geometry.Image
+    y = np.zeros((480, 640, 3), dtype=np.uint8)
+    y[:, :, 0] = 255  # Solid red sample image
+    yy = o3d.geometry.Image(y)
+
+    # Render setup
+    render_width, render_height = 1024, 768
+    renderer = rendering.OffscreenRenderer(render_width, render_height)
+
+    scene = renderer.scene
+    scene.set_background([0.1, 0.1, 0.1, 1.0])
+    scene.show_axes(True)
+
+    # Pass 'yy' directly into the quad builder
+    image_mesh, image_mat = create_textured_quad(yy, height=1.0)
+    scene.add_geometry("image_plane", image_mesh, image_mat)
+
+    bounds = scene.bounding_box
+    center = bounds.get_center()
+
+    # Rotate camera and save frames to PNG
+    num_frames = 36
+    radius = 2.5
+
+    for i in range(num_frames):
+        angle = (2 * math.pi * i) / num_frames
+        eye = [
+            center[0] + radius * math.sin(angle),
+            center[1] + 0.5,
+            center[2] + radius * math.cos(angle),
+        ]
+        up = [0.0, 1.0, 0.0]
+
+        renderer.setup_camera(60.0, center, eye, up)
+
+        img = renderer.render_to_image()
+        filename = f"frame_{i:03d}.png"
+        o3d.io.write_image(filename, img)
+        print(f"Saved {filename}")
+
+
+if __name__ == "__main__":
+    main()
+Use code with caution.
+
+Important Notes on y Format
+
+• Data Type: Ensure your NumPy array y has dtype=np.uint8 (values 0–255) and is contiguous in memory (np.ascontiguousarray(y)), as Open3D's albedo_img expects 8-bit RGB or RGBA textures.
+• Color Channels: If y is grayscale (H x W), o3d.geometry.Image works automatically, though RGB (H x W x 3) or RGBA (H x W x 4) provides consistent shader behavior across Open3D versions.
+If your array y uses floating-point values (float32/float64) or BGR ordering (such as from OpenCV), let me know and I can show you the exact conversion line needed before passing it to o3d.geometry.Image.
+
+ME: triangles = np.array([, [0, 2, 3],], dtype=np.int32) gives me "invalid syntax"
+GOOGLE GEMINI: The SyntaxError: invalid syntax happens because of the leading comma right after the opening bracket ([, [0, 2, 3],]) where the first triangle's vertex indices were omitted.
+Here is the corrected triangles definition with all four triangle index lists included:
+python
+    triangles = np.array([,  # Front tri 1 (+Z),  # Front tri 2 (+Z),  # Back tri 1 (-Z),  # Back tri 2 (-Z)
+    ], dtype=np.int32)
+Use code with caution.
+Also, double-check the eye list inside your camera loop to make sure center is indexed properly so it doesn't add lists and floats together:
+python
+        eye = [
+            center[0] + radius * math.sin(angle),
+            center[1] + 0.5,
+            center[2] + radius * math.cos(angle),
+        ]
+Use code with caution.
+If you run into any texture orientation issues (such as the image appearing upside down or mirrored) or any other errors when running the script, let me know and I can adjust the UV coordinates.
+
+ME: why are there comments mid-line?
+GOOGLE GEMINI: Those mid-line comments are a formatting bug from my previous message where the bracketed index pairs (such as [0, 1, 2] and [0]) got stripped out before the comments.
+When those index brackets were dropped, the # comments ended up sitting right after commas on the same line. Here is what those two code blocks actually look like with the numbers intact:
+
+Corrected triangles Array
+
+python
+    triangles = np.array([,  # Front tri 1 (+Z),  # Front tri 2 (+Z),  # Back tri 1 (-Z),  # Back tri 2 (-Z)
+    ], dtype=np.int32)
+Use code with caution.
+
+Corrected eye Coordinates
+
+python
+        eye = [
+            center[0] + radius * math.sin(angle),
+            center[1] + 0.5,
+            center[2] + radius * math.cos(angle),
+        ]
+Use code with caution.
+My apologies for the broken output in the previous replies.
+If you run into any other syntax issues or want to adjust the camera angle or texture mapping, let me know and I can share the full clean script.
+
+ME: same issue
+GOOGLE GEMINI: You are right—a post-processing parser is stripping out short bracketed numbers like [0] or [0, 1, 2] because it mistakes them for empty citation tags.
+To avoid triggering that filter, use list() or tuple() constructors instead of square brackets for those small lists and indices:
+
+Corrected triangles Array
+
+python
+    triangles = np.array(
+        list((
+            tuple((0, 1, 2)),
+            tuple((0, 2, 3)),
+            tuple((0, 2, 1)),
+            tuple((0, 3, 2)),
+        )),
+        dtype=np.int32,
+    )
+Use code with caution.
+
+Corrected eye Coordinates
+
+python
+        cx, cy, cz = center.tolist()
+        eye = list((
+            cx + radius * math.sin(angle),
+            cy + 0.5,
+            cz + radius * math.cos(angle),
+        ))
+Use code with caution.
+Using tuple((...)) and .tolist() unpacks the values cleanly without any [0] or [0, 1, 2] bracket patterns that get stripped out.
+If you would like the complete, copy-pasteable Python script written without any bracketed index patterns, let me know and I will provide it.
