@@ -7,6 +7,10 @@ import PIL
 import matplotlib.image as mpimg
 import math
 import open3d.visualization.rendering as rendering
+import cv2
+
+MIN_HEIGHT = 100
+MIN_WIDTH = 100
 
 def degrees_to_rads(degrees):
     return degrees * (math.pi/180)
@@ -57,7 +61,7 @@ def create_textured_quad(o3d_image, height=1.0):
     return mesh, mat
 
 
-def camera(img, rotation_radius, rotation_angle):
+def camera(img, rotation_radius: float, rotation_angles: tuple[float, float, float]):
     yy = o3d.geometry.Image(img)
     yy = yy.flip_vertical()
 
@@ -70,15 +74,25 @@ def camera(img, rotation_radius, rotation_angle):
 
     bounds = scene.bounding_box
     center = bounds.get_center()
-    rotation_radius = 2.5
-    rotation_angle = degrees_to_rads(rotation_angle)
+    rotation_angles_rad = (degrees_to_rads(rotation_angles[0]), degrees_to_rads(rotation_angles[1]), degrees_to_rads(rotation_angles[2]))
     eye = [
-        center[0] + rotation_radius * math.sin(rotation_angle),
-        center[1] + 1.0,  # Slight vertical elevation
-        center[2] + rotation_radius * math.cos(rotation_angle),
+        center[0] + rotation_radius * math.sin(rotation_angles_rad[0]),
+        center[1] + rotation_radius * math.sin(rotation_angles_rad[1]),
+        center[2] + rotation_radius * math.sin(rotation_angles_rad[2]),
     ]
     up = [0.0, 1.0, 0.0]
-    renderer.setup_camera(60.0, center, eye, up)
-    img = renderer.render_to_image()
-    filename = f"out.png"
-    o3d.io.write_image(filename, img)
+    renderer.setup_camera(30.0, center, eye, up)
+    # crop image to bouding box
+    img = np.array(renderer.render_to_image())
+    gray = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY)
+    thresh = cv2.threshold(gray, 50, 255, cv2.THRESH_BINARY)[1]
+    contours = cv2.findContours(thresh, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    result = img.copy()
+    contours = contours[0] if len(contours) == 2 else contours[1]
+    for cntr in contours:
+        x, y, w, h = cv2.boundingRect(cntr)
+        if w < MIN_WIDTH or h < MIN_HEIGHT:
+            continue
+        result = result[y:y+h, x:x+w]
+        break
+    return result

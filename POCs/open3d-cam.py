@@ -7,6 +7,9 @@ import PIL
 import matplotlib.image as mpimg
 import math
 import open3d.visualization.rendering as rendering
+import random
+import cv2
+
 
 def degrees_to_rads(degrees):
     return degrees * (math.pi/180)
@@ -81,13 +84,29 @@ center = bounds.get_center()
 rotation_radius = 2.5
 rotation_angle = degrees_to_rads(-45)
 eye = [
-        center[0] + rotation_radius * math.sin(rotation_angle),
-        center[1] + 1.0,  # Slight vertical elevation
-        center[2] + rotation_radius * math.cos(rotation_angle),
+        center[0] + rotation_radius * math.sin(0),
+        center[1] + rotation_radius * math.sin(degrees_to_rads(180)),  # Slight vertical elevation
+        center[2] + rotation_radius * math.cos(0),
 ]
 up = [0.0, 1.0, 0.0]
-renderer.setup_camera(60.0, center, eye, up)
+renderer.setup_camera(30.0, center, eye, up)
 
-img = renderer.render_to_image()
-filename = f"out.png"
-o3d.io.write_image(filename, img)
+img = np.array(renderer.render_to_image())
+gray = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY)
+cv2.imshow("out", img)
+cv2.waitKey(0)
+
+"""
+thresh = cv2.threshold(gray, 50, 255, cv2.THRESH_BINARY)[1]
+contours = cv2.findContours(thresh, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+result = img.copy()
+contours = cv2.findContours(thresh, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+contours = contours[0] if len(contours) == 2 else contours[1]
+for cntr in contours:
+    x,y,w,h = cv2.boundingRect(cntr)
+    result = result[y:y+h, x:x+w]
+    break
+
+cv2.imshow("bounding_box", result)
+cv2.waitKey(0)
+"""

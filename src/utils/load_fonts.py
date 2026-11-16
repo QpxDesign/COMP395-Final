@@ -12,7 +12,7 @@ def format_font_name(fn):
     return fn
 
 
-def load_fonts():
+def load_fonts(resolution):
     font_paths = []
     for file in os.listdir(ROOT_DIR):
         path = ROOT_DIR+"/"+file
@@ -22,8 +22,13 @@ def load_fonts():
         r = random.randint(0, 0)  # include all of fonts
         if r == 0:
             for f in sub:
+                if not f.split(".")[-1] == "ttf":
+                    continue
                 font_paths.append(path+"/"+f)
     fonts = []
-    for font in font_paths:
-        fonts.append(ImageFont.truetype(font, 200))
+    for font_path in font_paths:
+        try:
+            fonts.append(ImageFont.truetype(font_path, resolution))
+        except:
+            print(f"unable to load font {font_path.split('/')[-1]}")
     return fonts
