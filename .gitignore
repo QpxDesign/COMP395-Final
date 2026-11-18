@@ -1,4 +1,5 @@
 data/fonts/*
 data/snapshots/*
 data/tests/*
+data/labels.tsv
 **/.DS_Store

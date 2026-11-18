@@ -1,2 +1,1 @@
-- https://plotly.com/python/3d-camera-controls/
-  - https://community.plotly.com/t/camera-snapshot-of-a-complex-3d-scene/73890
+- https://www.geeksforgeeks.org/machine-learning/implementation-of-a-cnn-based-image-classifier-using-pytorch/

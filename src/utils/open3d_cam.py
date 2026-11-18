@@ -74,11 +74,12 @@ def camera(img, rotation_radius: float, rotation_angles: tuple[float, float, flo
 
     bounds = scene.bounding_box
     center = bounds.get_center()
-    rotation_angles_rad = (degrees_to_rads(rotation_angles[0]), degrees_to_rads(rotation_angles[1]), degrees_to_rads(rotation_angles[2]))
+    azimuth = degrees_to_rads(rotation_angles[0])
+    elevation = degrees_to_rads(rotation_angles[1])
     eye = [
-        center[0] + rotation_radius * math.sin(rotation_angles_rad[0]),
-        center[1] + rotation_radius * math.sin(rotation_angles_rad[1]),
-        center[2] + rotation_radius * math.sin(rotation_angles_rad[2]),
+        center[0] + rotation_radius * np.cos(elevation) * np.sin(azimuth),
+        center[1] + rotation_radius * np.sin(elevation),
+        center[2] + rotation_radius * np.cos(elevation) * np.cos(azimuth)
     ]
     up = [0.0, 1.0, 0.0]
     renderer.setup_camera(30.0, center, eye, up)
