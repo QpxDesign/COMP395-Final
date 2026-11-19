@@ -1,0 +1,62 @@
+_wandb:
+    value:
+        cli_version: 0.31.0
+        e:
+            01a1f56c-376a-7850-887c-d31871f5783b:
+                apple:
+                    ecpuCores: 10
+                    gpuCores: 16
+                    macModel: Mac17,9
+                    memoryGb: 24
+                    name: Apple M5 Pro
+                    pcpuCores: 5
+                    ramTotalBytes: "25769803776"
+                    swapTotalBytes: "3221225472"
+                codePath: src/model.py
+                codePathLocal: src/model.py
+                cpu:
+                    model: Apple M5 Pro
+                cpu_count: 15
+                cpu_count_logical: 15
+                disk:
+                    /:
+                        total: "994610155520"
+                        used: "879877980160"
+                email: qpatwardhan@oxy.edu
+                executable: /Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/bin/python
+                git:
+                    commit: 57a1886622fec1bd7e58fb7b90e8fd627e03b2c0
+                    remote: https://github.com/QpxDesign/COMP395-Final.git
+                host: Quinns-MacBook-Pro.local
+                memory:
+                    total: "25769803776"
+                os: macOS-26.6.2-arm64-arm-64bit-Mach-O
+                program: /Users/quinnpatwardhan/School/COMP 395/Final Project/src/model.py
+                python: CPython 3.13.13
+                root: /Users/quinnpatwardhan/School/COMP 395/Final Project
+                startedAt: "2026-11-19T20:07:52.423712Z"
+                writerId: 01a1f56c-376a-7850-887c-d31871f5783b
+        m: []
+        python_version: 3.13.13
+        t:
+            "1":
+                - 1
+                - 5
+                - 41
+                - 53
+            "2":
+                - 1
+                - 5
+                - 41
+                - 53
+            "3":
+                - 13
+                - 16
+                - 61
+                - 62
+            "4": 3.13.13
+            "5": 0.31.0
+            "12": 0.31.0
+            "13": darwin-arm64
+experiment:
+    value: linear_baseline

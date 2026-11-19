@@ -1,1 +1,2 @@
 - https://www.geeksforgeeks.org/machine-learning/implementation-of-a-cnn-based-image-classifier-using-pytorch/
+- https://huggingface.co/datasets/wendlerc/RenderedText

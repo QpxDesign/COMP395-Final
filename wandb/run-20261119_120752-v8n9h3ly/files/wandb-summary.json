@@ -1,0 +1,1 @@
+{"val/loss":0.02592218667268753,"train/acc":1,"final_loss":1.5001391503545973,"_timestamp":1.7951191910745258e+09,"_step":14,"val/acc":1,"train_val_gap":-99,"train_acc":1,"train/loss":1.5001391503545973,"val_acc":100,"_wandb":{"runtime":320},"_runtime":320.127265666}

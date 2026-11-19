@@ -61,12 +61,13 @@ def create_textured_quad(o3d_image, height=1.0):
     return mesh, mat
 
 
+
 def camera(img, rotation_radius: float, rotation_angles: tuple[float, float, float]):
     yy = o3d.geometry.Image(img)
     yy = yy.flip_vertical()
-
     renderer = rendering.OffscreenRenderer(1920, 1080)
     scene = renderer.scene
+
     scene.set_background([0.1, 0.1, 0.1, 1.0])
 
     image_mesh, image_mat = create_textured_quad(yy,  height=1)
@@ -87,13 +88,11 @@ def camera(img, rotation_radius: float, rotation_angles: tuple[float, float, flo
     img = np.array(renderer.render_to_image())
     gray = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY)
     thresh = cv2.threshold(gray, 50, 255, cv2.THRESH_BINARY)[1]
-    contours = cv2.findContours(thresh, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-    result = img.copy()
-    contours = contours[0] if len(contours) == 2 else contours[1]
-    for cntr in contours:
-        x, y, w, h = cv2.boundingRect(cntr)
-        if w < MIN_WIDTH or h < MIN_HEIGHT:
-            continue
-        result = result[y:y+h, x:x+w]
-        break
-    return result
+    coords = cv2.findNonZero(thresh)
+    if coords is None:
+        return img
+    x, y, w, h = cv2.boundingRect(coords)
+
+    cropped = img[y:y+h, x:x+w]
+
+    return cropped

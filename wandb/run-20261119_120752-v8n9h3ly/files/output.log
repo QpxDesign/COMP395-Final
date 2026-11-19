@@ -1,0 +1,23 @@
+Number of font classes: 10
+First 10 classes: ['Amaranth-Regular', 'CrimsonText-SemiBold', 'Fondamento-Italic', 'Grenze-Regular', 'IBMPlexSansArabic-Medium', 'Livvic-Black Italic', 'NewsCycle-Bold', 'SairaSemiCondensed-Medium', 'ScheherazadeNew-Bold', 'SonsieOne-Regular']
+Epoch 1/15: Training loss = 2.2850570016437106
+/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py:1787: UserWarning: Implicit dimension choice for softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+Epoch 2/15: Training loss = 2.1397395266426935
+/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py:1787: UserWarning: Implicit dimension choice for softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+Epoch 3/15: Training loss = 1.9165403842926025
+Epoch 4/15: Training loss = 1.782558454407586
+Epoch 5/15: Training loss = 1.7360240287250943
+Epoch 6/15: Training loss = 1.6967901190121968
+Epoch 7/15: Training loss = 1.6846326722039118
+Epoch 8/15: Training loss = 1.6473197870784335
+Epoch 9/15: Training loss = 1.5694866445329454
+Epoch 10/15: Training loss = 1.5215051703982883
+Epoch 11/15: Training loss = 1.5200610823101468
+Epoch 12/15: Training loss = 1.5165960987408955
+Epoch 13/15: Training loss = 1.509258144431644
+Epoch 14/15: Training loss = 1.5159889923201666
+Epoch 15/15: Training loss = 1.5001391503545973
+Test Loss: 1.4938
+Test Accuracy: 100.00%
