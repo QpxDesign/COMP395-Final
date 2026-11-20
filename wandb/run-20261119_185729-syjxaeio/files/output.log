@@ -1,0 +1,16 @@
+Epoch 1/5 | Train Loss: 2.3786 | Test Loss: 2.3076 | Test Accuracy: 9.88% |
+Epoch 2/5 | Train Loss: 2.3063 | Test Loss: 2.2118 | Test Accuracy: 16.67% |
+Epoch 3/5 | Train Loss: 2.1994 | Test Loss: 2.1090 | Test Accuracy: 22.22% |
+Epoch 4/5 | Train Loss: 2.0888 | Test Loss: 2.0357 | Test Accuracy: 19.75% |
+Epoch 5/5 | Train Loss: 2.0289 | Test Loss: 1.9958 | Test Accuracy: 19.75% |
+Best test accuracy: 22.22%
+Traceback (most recent call last):
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/src/model.py", line 276, in <module>
+    visualize_cls_attention(img, attention_maps)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/src/utils/visualize_cls_attention.py", line 34, in visualize_cls_attention
+    cls_attn = cls_attn.reshape(
+        num_patches_per_side,
+        num_patches_per_side
+    )
+ValueError: cannot reshape array of size 1024 into shape (16,16)

@@ -1,0 +1,28 @@
+Epoch 1/15: Training loss = 2.241606972434304
+/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py:1787: UserWarning: Implicit dimension choice for softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+Epoch 2/15: Training loss = 2.0248758684505117
+/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py:1787: UserWarning: Implicit dimension choice for softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+Epoch 3/15: Training loss = 1.9348122423345393
+Epoch 4/15: Training loss = 1.8828611699017612
+Epoch 5/15: Training loss = 1.830311504277316
+Epoch 6/15: Training loss = 1.7897446047176013
+Epoch 7/15: Training loss = 1.7772372961044312
+Epoch 8/15: Training loss = 1.767387574369257
+Epoch 9/15: Training loss = 1.732841968536377
+Epoch 10/15: Training loss = 1.7030898332595825
+Epoch 11/15: Training loss = 1.7006984949111938
+Epoch 12/15: Training loss = 1.690230282870206
+Epoch 13/15: Training loss = 1.6518364602869207
+Epoch 14/15: Training loss = 1.6526073217391968
+Epoch 15/15: Training loss = 1.6414215239611538
+Test Loss: 1.6918
+Test Accuracy: 82.10%
+Predicted font: NewsCycle-Bold
+Confidence: 22.71%
+Traceback (most recent call last):
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/src/model.py", line 214, in <module>
+    predicted_class, probabilities = visualize_cnn_attention(
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable NoneType object

@@ -1,0 +1,22 @@
+Epoch 1/15 | Train Loss: 2.4257 | Test Loss: 2.3173 | Test Accuracy: 16.67% |
+Epoch 2/15 | Train Loss: 2.3397 | Test Loss: 2.2861 | Test Accuracy: 14.20% |
+Epoch 3/15 | Train Loss: 2.2918 | Test Loss: 2.2700 | Test Accuracy: 11.11% |
+Epoch 4/15 | Train Loss: 2.2637 | Test Loss: 2.2150 | Test Accuracy: 20.99% |
+Epoch 5/15 | Train Loss: 2.1991 | Test Loss: 2.0999 | Test Accuracy: 16.67% |
+Epoch 6/15 | Train Loss: 2.0635 | Test Loss: 2.0757 | Test Accuracy: 17.28% |
+Epoch 7/15 | Train Loss: 1.9833 | Test Loss: 1.9019 | Test Accuracy: 20.99% |
+Epoch 8/15 | Train Loss: 2.0371 | Test Loss: 1.8878 | Test Accuracy: 23.46% |
+Epoch 9/15 | Train Loss: 2.0037 | Test Loss: 2.1037 | Test Accuracy: 18.52% |
+Epoch 10/15 | Train Loss: 1.9206 | Test Loss: 2.0146 | Test Accuracy: 16.67% |
+Epoch 11/15 | Train Loss: 1.8924 | Test Loss: 1.8651 | Test Accuracy: 23.46% |
+Epoch 12/15 | Train Loss: 1.8770 | Test Loss: 2.0341 | Test Accuracy: 19.14% |
+Epoch 13/15 | Train Loss: 1.8621 | Test Loss: 1.9322 | Test Accuracy: 17.90% |
+Epoch 14/15 | Train Loss: 1.8471 | Test Loss: 1.9474 | Test Accuracy: 20.37% |
+Epoch 15/15 | Train Loss: 1.8429 | Test Loss: 1.9523 | Test Accuracy: 18.52% |
+Best test accuracy: 23.46%
+Traceback (most recent call last):
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/src/model.py", line 285, in <module>
+    img = Image.open("~/School/COMP 395/Final Project/data/tests/Amaranth-Regular|A|(22, 32).png")
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/PIL/Image.py", line 3654, in open
+    fp = builtins.open(filename, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: '~/School/COMP 395/Final Project/data/tests/Amaranth-Regular|A|(22, 32).png'

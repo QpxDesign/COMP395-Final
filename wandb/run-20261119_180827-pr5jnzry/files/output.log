@@ -1,0 +1,20 @@
+Number of font classes: 10
+First 10 classes: ['Amaranth-Regular', 'CrimsonText-SemiBold', 'Fondamento-Italic', 'Grenze-Regular', 'IBMPlexSansArabic-Medium', 'Livvic-Black Italic', 'NewsCycle-Bold', 'SairaSemiCondensed-Medium', 'ScheherazadeNew-Bold', 'SonsieOne-Regular']
+Traceback (most recent call last):
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/src/model.py", line 134, in <module>
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/matplotlib/pyplot.py", line 646, in show
+    return _get_backend_mod().show(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/matplotlib/backend_bases.py", line 3710, in show
+    cls.mainloop()
+    ~~~~~~~~~~~~^^
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/matplotlib/backends/backend_macosx.py", line 179, in start_main_loop
+    with _allow_interrupt_macos():
+         ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/miniconda3/lib/python3.13/contextlib.py", line 148, in __exit__
+    next(self.gen)
+    ~~~~^^^^^^^^^^
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/matplotlib/backend_bases.py", line 1706, in _allow_interrupt
+    old_sigint_handler(*handler_args)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+KeyboardInterrupt

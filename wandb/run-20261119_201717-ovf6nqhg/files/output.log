@@ -1,0 +1,19 @@
+Epoch 1/10: Training loss = 4.379265625
+Epoch 2/10: Training loss = 3.715981704711914
+Epoch 3/10: Training loss = 3.0005183296203612
+Epoch 4/10: Training loss = 2.5278609218597414
+Epoch 5/10: Training loss = 2.206506213188171
+Epoch 6/10: Training loss = 1.9868999328613282
+Epoch 7/10: Training loss = 1.8128689517974854
+Epoch 8/10: Training loss = 1.6760543775558472
+Epoch 9/10: Training loss = 1.5683446989059449
+Epoch 10/10: Training loss = 1.4675824031829834
+Test Loss: 1.5565
+Test Accuracy: 57.80%
+Predicted font: Nosifer-Regular
+Confidence: 80.77%
+Traceback (most recent call last):
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/src/model.py", line 218, in <module>
+    predicted_class, probabilities = visualize_cnn_attention(
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable NoneType object

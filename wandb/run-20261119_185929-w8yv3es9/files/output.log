@@ -1,0 +1,8 @@
+Epoch 1/5 | Train Loss: 2.3534 | Test Loss: 2.2216 | Test Accuracy: 19.75% |
+Epoch 2/5 | Train Loss: 2.1879 | Test Loss: 2.0805 | Test Accuracy: 17.90% |
+Epoch 3/5 | Train Loss: 2.0302 | Test Loss: 1.9776 | Test Accuracy: 20.99% |
+Epoch 4/5 | Train Loss: 1.9949 | Test Loss: 1.9782 | Test Accuracy: 17.90% |
+Epoch 5/5 | Train Loss: 1.9775 | Test Loss: 1.9390 | Test Accuracy: 21.60% |
+Best test accuracy: 21.60%
+Test Loss: 1.9390
+Test Accuracy: 21.60%

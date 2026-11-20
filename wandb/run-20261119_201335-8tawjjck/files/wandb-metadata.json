@@ -1,0 +1,17 @@
+{
+  "os":  "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python":  "CPython 3.13.13",
+  "startedAt":  "2026-11-20T04:13:35.645089Z",
+  "program":  "/Users/quinnpatwardhan/School/COMP 395/Final Project/src/model.py",
+  "codePath":  "src/model.py",
+  "codePathLocal":  "src/model.py",
+  "git":  {
+    "remote":  "https://github.com/QpxDesign/COMP395-Final.git",
+    "commit":  "9fcdcfcf1cf11c128b868e7c528502f02718967b"
+  },
+  "email":  "qpatwardhan@oxy.edu",
+  "root":  "/Users/quinnpatwardhan/School/COMP 395/Final Project",
+  "host":  "Quinns-MacBook-Pro.local",
+  "executable":  "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/bin/python",
+  "writerId":  "01a1f728-e820-7065-a9d6-93a26d27adc1"
+}

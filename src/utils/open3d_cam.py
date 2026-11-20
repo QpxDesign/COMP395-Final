@@ -60,13 +60,22 @@ def create_textured_quad(o3d_image, height=1.0):
 
     return mesh, mat
 
+_RENDERER = None
+
+
+def initialize_worker():
+    global _RENDERER
+
+    _RENDERER = rendering.OffscreenRenderer(360, 360)
 
 
 def camera(img, rotation_radius: float, rotation_angles: tuple[float, float, float]):
+    global _RENDERER
     yy = o3d.geometry.Image(img)
     yy = yy.flip_vertical()
-    renderer = rendering.OffscreenRenderer(1920, 1080)
+    renderer = _RENDERER
     scene = renderer.scene
+    scene.clear_geometry()
 
     scene.set_background([0.1, 0.1, 0.1, 1.0])
 
@@ -93,6 +102,6 @@ def camera(img, rotation_radius: float, rotation_angles: tuple[float, float, flo
         return img
     x, y, w, h = cv2.boundingRect(coords)
 
-    cropped = img[y:y+h, x:x+w]
-
+    cropped = gray[y:y+h, x:x+w]
+    _, cropped = cv2.threshold(cropped, 50, 255, cv2.THRESH_BINARY)
     return cropped

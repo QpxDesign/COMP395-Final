@@ -7,7 +7,7 @@ import pandas as pd
 
 LABEL_FILE = "/Users/quinnpatwardhan/School/COMP 395/Final Project/data/labels.tsv"
 device = 'mps'
-MODEL_PATH = "/Users/quinnpatwardhan/School/COMP 395/Final Project/models/2026-11-19_1207pm.pt"
+MODEL_PATH = "/Users/quinnpatwardhan/School/COMP 395/Final Project/models/2026-11-19_0818pm.pt"
 TEST_DIR = "/Users/quinnpatwardhan/School/COMP 395/Final Project/data/tests"
 IMAGE_SIZE = 64
 
@@ -47,6 +47,8 @@ count_correct = 0
 total = 0
 
 for file in os.listdir(TEST_DIR):
+    if file.split(".")[-1] != 'png':
+        continue
     total += 1
     path = os.path.join(TEST_DIR, file)
     a = predict_image(MODEL_PATH, path)
@@ -59,14 +61,9 @@ for file in os.listdir(TEST_DIR):
     else:
         print("Predicted: " + classes[a[0]])
         print("Actual: " + file)
+        print("----------------")
 
 
-
-
-
-    print("----------------")
-
-
-print(count_correct / total)
+print("Test Set Accuracy: " + str(count_correct / total * 100) + "%")
 #
 #print(a)

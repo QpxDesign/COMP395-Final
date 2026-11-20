@@ -1,0 +1,113 @@
+Epoch 1/100: Training loss = 2.242174993861805
+/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py:1787: UserWarning: Implicit dimension choice for softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+Epoch 2/100: Training loss = 2.09330322525718
+/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py:1787: UserWarning: Implicit dimension choice for softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+Epoch 3/100: Training loss = 1.9757633317600598
+Epoch 4/100: Training loss = 1.9083094705234875
+Epoch 5/100: Training loss = 1.8495533574711194
+Epoch 6/100: Training loss = 1.8290726813403042
+Epoch 7/100: Training loss = 1.8075749765742908
+Epoch 8/100: Training loss = 1.7755212025208906
+Epoch 9/100: Training loss = 1.7348810542713513
+Epoch 10/100: Training loss = 1.7366885922171853
+Epoch 11/100: Training loss = 1.7229898192665793
+Epoch 12/100: Training loss = 1.7172353809530085
+Epoch 13/100: Training loss = 1.6922830993478948
+Epoch 14/100: Training loss = 1.671883387999101
+Epoch 15/100: Training loss = 1.695696234703064
+Epoch 16/100: Training loss = 1.6684563593430952
+Epoch 17/100: Training loss = 1.6481741341677578
+Epoch 18/100: Training loss = 1.643065712668679
+Epoch 19/100: Training loss = 1.6434165239334106
+Epoch 20/100: Training loss = 1.6362950801849365
+Epoch 21/100: Training loss = 1.6435791470787742
+Epoch 22/100: Training loss = 1.608860265124928
+Epoch 23/100: Training loss = 1.6007271571592852
+Epoch 24/100: Training loss = 1.6024645892056553
+Epoch 25/100: Training loss = 1.5969303412870928
+Epoch 26/100: Training loss = 1.6235941214994951
+Epoch 27/100: Training loss = 1.5910077420147983
+Epoch 28/100: Training loss = 1.6111229549754749
+Epoch 29/100: Training loss = 1.576647400856018
+Epoch 30/100: Training loss = 1.5697385397824375
+Epoch 31/100: Training loss = 1.5702923861416904
+Epoch 32/100: Training loss = 1.58204494823109
+Epoch 33/100: Training loss = 1.5665432648225264
+Epoch 34/100: Training loss = 1.5617511705918745
+Epoch 35/100: Training loss = 1.5802814852107654
+Epoch 36/100: Training loss = 1.5599991950121792
+Epoch 37/100: Training loss = 1.5658422166650945
+Epoch 38/100: Training loss = 1.5651317943226208
+Epoch 39/100: Training loss = 1.569600300355391
+Epoch 40/100: Training loss = 1.5630468130111694
+Epoch 41/100: Training loss = 1.571638118137013
+Epoch 42/100: Training loss = 1.5504726279865613
+Epoch 43/100: Training loss = 1.544620069590482
+Epoch 44/100: Training loss = 1.5705488595095547
+Epoch 45/100: Training loss = 1.5636315670880405
+Epoch 46/100: Training loss = 1.5512551936236294
+Epoch 47/100: Training loss = 1.5420416376807473
+Epoch 48/100: Training loss = 1.5403135798194192
+Epoch 49/100: Training loss = 1.5428339026191018
+Epoch 50/100: Training loss = 1.5499737154353748
+Epoch 51/100: Training loss = 1.5670211748643355
+Epoch 52/100: Training loss = 1.5515109408985486
+Epoch 53/100: Training loss = 1.5343099724162708
+Epoch 54/100: Training loss = 1.5318449952385642
+Epoch 55/100: Training loss = 1.5415157729929143
+Epoch 56/100: Training loss = 1.5413822585886174
+Epoch 57/100: Training loss = 1.531270688230341
+Epoch 58/100: Training loss = 1.5389218005267056
+Epoch 59/100: Training loss = 1.5353333299810237
+Epoch 60/100: Training loss = 1.5357282595200972
+Epoch 61/100: Training loss = 1.5349512858824297
+Epoch 62/100: Training loss = 1.5368435274470935
+Epoch 63/100: Training loss = 1.554990822618658
+Epoch 64/100: Training loss = 1.54421819340099
+Epoch 65/100: Training loss = 1.543887355110862
+Epoch 66/100: Training loss = 1.5392077944495461
+Epoch 67/100: Training loss = 1.5535444996573708
+Epoch 68/100: Training loss = 1.5672371170737527
+Epoch 69/100: Training loss = 1.5546399463306775
+Epoch 70/100: Training loss = 1.5396560647270896
+Epoch 71/100: Training loss = 1.5345213521610608
+Epoch 72/100: Training loss = 1.5371817458759656
+Epoch 73/100: Training loss = 1.5213693488727917
+Epoch 74/100: Training loss = 1.5238151658665051
+Epoch 75/100: Training loss = 1.5224002599716187
+Epoch 76/100: Training loss = 1.5409140478480945
+Epoch 77/100: Training loss = 1.5322319811040706
+Epoch 78/100: Training loss = 1.5237368995493108
+Epoch 79/100: Training loss = 1.5233903906562112
+Epoch 80/100: Training loss = 1.5265869010578503
+Epoch 81/100: Training loss = 1.5383005358956077
+Epoch 82/100: Training loss = 1.5273985320871526
+Epoch 83/100: Training loss = 1.5233942920511419
+Epoch 84/100: Training loss = 1.5240959904410623
+Epoch 85/100: Training loss = 1.5252795002677224
+Epoch 86/100: Training loss = 1.5258596702055498
+Epoch 87/100: Training loss = 1.522800694812428
+Epoch 88/100: Training loss = 1.5220430114052512
+Epoch 89/100: Training loss = 1.5293225591832942
+Epoch 90/100: Training loss = 1.5417588298971003
+Epoch 91/100: Training loss = 1.529249202121388
+Epoch 92/100: Training loss = 1.5260634639046409
+Epoch 93/100: Training loss = 1.5306535309011287
+Epoch 94/100: Training loss = 1.5493518764322454
+Epoch 95/100: Training loss = 1.522246241569519
+Epoch 96/100: Training loss = 1.5203018188476562
+Epoch 97/100: Training loss = 1.528366045518355
+Epoch 98/100: Training loss = 1.5299139456315474
+Epoch 99/100: Training loss = 1.5386866331100464
+Epoch 100/100: Training loss = 1.523691643368114
+Test Loss: 1.5690
+Test Accuracy: 91.98%
+Predicted font: NewsCycle-Bold
+Confidence: 23.14%
+Traceback (most recent call last):
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/src/model.py", line 217, in <module>
+    predicted_class, probabilities = visualize_cnn_attention(
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable NoneType object

@@ -1,0 +1,18 @@
+Epoch 1/15 | Train Loss: 2.4026 | Test Loss: 2.3334 | Test Accuracy: 10.49% |
+Epoch 2/15 | Train Loss: 2.3358 | Test Loss: 2.2885 | Test Accuracy: 10.49% |
+Epoch 3/15 | Train Loss: 2.3028 | Test Loss: 2.2632 | Test Accuracy: 17.28% |
+Epoch 4/15 | Train Loss: 2.2584 | Test Loss: 2.1931 | Test Accuracy: 17.28% |
+Epoch 5/15 | Train Loss: 2.1605 | Test Loss: 2.0248 | Test Accuracy: 24.07% |
+Epoch 6/15 | Train Loss: 2.0381 | Test Loss: 2.0056 | Test Accuracy: 19.75% |
+Epoch 7/15 | Train Loss: 1.9841 | Test Loss: 2.2153 | Test Accuracy: 18.52% |
+Epoch 8/15 | Train Loss: 1.9976 | Test Loss: 2.0649 | Test Accuracy: 18.52% |
+Epoch 9/15 | Train Loss: 1.9526 | Test Loss: 1.8847 | Test Accuracy: 24.69% |
+Epoch 10/15 | Train Loss: 1.9303 | Test Loss: 1.9096 | Test Accuracy: 20.99% |
+Epoch 11/15 | Train Loss: 1.8971 | Test Loss: 2.0302 | Test Accuracy: 22.22% |
+Epoch 12/15 | Train Loss: 1.8913 | Test Loss: 1.8664 | Test Accuracy: 22.84% |
+Epoch 13/15 | Train Loss: 1.8951 | Test Loss: 1.9384 | Test Accuracy: 21.60% |
+Epoch 14/15 | Train Loss: 1.8894 | Test Loss: 1.9791 | Test Accuracy: 20.99% |
+Epoch 15/15 | Train Loss: 1.8819 | Test Loss: 1.9560 | Test Accuracy: 21.60% |
+Best test accuracy: 24.69%
+Test Loss: 1.9560
+Test Accuracy: 21.60%

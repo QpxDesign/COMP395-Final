@@ -1,0 +1,1 @@
+{"train/acc":0.20556414219474498,"_runtime":95,"learning_rate":0,"epoch":15,"test/acc":0.17901234567901234,"_wandb":{"runtime":95},"_timestamp":1.795143420760061e+09,"train/loss":1.9485983352941192,"test/loss":1.9247658870838307,"_step":14}

@@ -1,0 +1,21 @@
+Epoch 1/15 | Train Loss: 2.3801 | Test Loss: 2.3115 | Test Accuracy: 9.88% |
+Epoch 2/15 | Train Loss: 2.3286 | Test Loss: 2.2587 | Test Accuracy: 17.90% |
+Epoch 3/15 | Train Loss: 2.2774 | Test Loss: 2.2109 | Test Accuracy: 12.35% |
+Epoch 4/15 | Train Loss: 2.1858 | Test Loss: 2.0712 | Test Accuracy: 19.14% |
+Epoch 5/15 | Train Loss: 2.0602 | Test Loss: 2.1105 | Test Accuracy: 17.28% |
+Epoch 6/15 | Train Loss: 2.0016 | Test Loss: 1.9014 | Test Accuracy: 20.99% |
+Epoch 7/15 | Train Loss: 1.9693 | Test Loss: 1.8843 | Test Accuracy: 27.16% |
+Epoch 8/15 | Train Loss: 1.9627 | Test Loss: 1.8513 | Test Accuracy: 26.54% |
+Epoch 9/15 | Train Loss: 1.9044 | Test Loss: 1.9504 | Test Accuracy: 18.52% |
+Epoch 10/15 | Train Loss: 1.8801 | Test Loss: 1.9034 | Test Accuracy: 20.99% |
+Epoch 11/15 | Train Loss: 1.8577 | Test Loss: 1.8635 | Test Accuracy: 22.84% |
+Epoch 12/15 | Train Loss: 1.8420 | Test Loss: 2.0008 | Test Accuracy: 19.75% |
+Epoch 13/15 | Train Loss: 1.8407 | Test Loss: 1.8691 | Test Accuracy: 24.69% |
+Epoch 14/15 | Train Loss: 1.8366 | Test Loss: 1.9217 | Test Accuracy: 22.22% |
+Epoch 15/15 | Train Loss: 1.8220 | Test Loss: 1.9210 | Test Accuracy: 21.60% |
+Best test accuracy: 27.16%
+Traceback (most recent call last):
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/src/model.py", line 284, in <module>
+    img = Image.open("~/School/COMP 395/Final Project/data/tests/Amaranth-Regular|A|(22, 32).png")
+          ^^^^^
+NameError: name 'Image' is not defined. Did you mean: 'images'?

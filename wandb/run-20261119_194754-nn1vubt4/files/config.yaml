@@ -1,0 +1,92 @@
+_wandb:
+    value:
+        cli_version: 0.31.0
+        e:
+            01a1f711-6576-759d-aceb-6d5193c70016:
+                apple:
+                    ecpuCores: 10
+                    gpuCores: 16
+                    macModel: Mac17,9
+                    memoryGb: 24
+                    name: Apple M5 Pro
+                    pcpuCores: 5
+                    ramTotalBytes: "25769803776"
+                    swapTotalBytes: "6442450944"
+                codePath: src/model.py
+                codePathLocal: src/model.py
+                cpu:
+                    model: Apple M5 Pro
+                cpu_count: 15
+                cpu_count_logical: 15
+                disk:
+                    /:
+                        total: "994610155520"
+                        used: "884579385344"
+                email: qpatwardhan@oxy.edu
+                executable: /Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/bin/python
+                git:
+                    commit: 9fcdcfcf1cf11c128b868e7c528502f02718967b
+                    remote: https://github.com/QpxDesign/COMP395-Final.git
+                host: Quinns-MacBook-Pro.local
+                memory:
+                    total: "25769803776"
+                os: macOS-26.6.2-arm64-arm-64bit-Mach-O
+                program: /Users/quinnpatwardhan/School/COMP 395/Final Project/src/model.py
+                python: CPython 3.13.13
+                root: /Users/quinnpatwardhan/School/COMP 395/Final Project
+                startedAt: "2026-11-20T03:47:54.866520Z"
+                writerId: 01a1f711-6576-759d-aceb-6d5193c70016
+        m: []
+        python_version: 3.13.13
+        t:
+            "1":
+                - 1
+                - 5
+                - 41
+                - 53
+            "2":
+                - 1
+                - 5
+                - 41
+                - 53
+            "3":
+                - 13
+                - 16
+                - 61
+                - 62
+            "4": 3.13.13
+            "5": 0.31.0
+            "12": 0.31.0
+            "13": darwin-arm64
+classes:
+    value:
+        - Amaranth-Regular
+        - CrimsonText-SemiBold
+        - Fondamento-Italic
+        - Grenze-Regular
+        - IBMPlexSansArabic-Medium
+        - Livvic-Black Italic
+        - NewsCycle-Bold
+        - SairaSemiCondensed-Medium
+        - ScheherazadeNew-Bold
+        - SonsieOne-Regular
+dataset:
+    value: 81 (interval=30) images each of 10 fonts
+image_size:
+    value: 64
+learning_rate:
+    value: 0.001
+loss:
+    value: CrossEntropyLoss
+model:
+    value: Sample_CNN
+notes:
+    value: ""
+num_epochs:
+    value: 50
+optimizer:
+    value: Adam
+scheduler:
+    value: CosineAnnealingLR
+weight_decay:
+    value: 0.01

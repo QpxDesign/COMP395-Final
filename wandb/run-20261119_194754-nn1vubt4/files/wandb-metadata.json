@@ -1,0 +1,41 @@
+{
+  "os":  "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python":  "CPython 3.13.13",
+  "startedAt":  "2026-11-20T03:47:54.866520Z",
+  "program":  "/Users/quinnpatwardhan/School/COMP 395/Final Project/src/model.py",
+  "codePath":  "src/model.py",
+  "codePathLocal":  "src/model.py",
+  "git":  {
+    "remote":  "https://github.com/QpxDesign/COMP395-Final.git",
+    "commit":  "9fcdcfcf1cf11c128b868e7c528502f02718967b"
+  },
+  "email":  "qpatwardhan@oxy.edu",
+  "root":  "/Users/quinnpatwardhan/School/COMP 395/Final Project",
+  "host":  "Quinns-MacBook-Pro.local",
+  "executable":  "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/bin/python",
+  "cpu_count":  15,
+  "cpu_count_logical":  15,
+  "disk":  {
+    "/":  {
+      "total":  "994610155520",
+      "used":  "884579385344"
+    }
+  },
+  "memory":  {
+    "total":  "25769803776"
+  },
+  "cpu":  {
+    "model":  "Apple M5 Pro"
+  },
+  "apple":  {
+    "name":  "Apple M5 Pro",
+    "ecpuCores":  10,
+    "pcpuCores":  5,
+    "gpuCores":  16,
+    "memoryGb":  24,
+    "swapTotalBytes":  "6442450944",
+    "ramTotalBytes":  "25769803776",
+    "macModel":  "Mac17,9"
+  },
+  "writerId":  "01a1f711-6576-759d-aceb-6d5193c70016"
+}

@@ -1,0 +1,7 @@
+Number of font classes: 10
+First 10 classes: ['Amaranth-Regular', 'CrimsonText-SemiBold', 'Fondamento-Italic', 'Grenze-Regular', 'IBMPlexSansArabic-Medium', 'Livvic-Black Italic', 'NewsCycle-Bold', 'SairaSemiCondensed-Medium', 'ScheherazadeNew-Bold', 'SonsieOne-Regular']
+Traceback (most recent call last):
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/src/model.py", line 130, in <module>
+    plt.imshow(np.transpose(torchvision.utils.make_grid(
+                            ^^^^^^^^^^^
+NameError: name 'torchvision' is not defined

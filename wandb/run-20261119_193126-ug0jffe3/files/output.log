@@ -1,0 +1,30 @@
+Epoch 1/15: Training loss = 2.208617687225342
+/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py:1787: UserWarning: Implicit dimension choice for softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+Epoch 2/15: Training loss = 2.0711618120020088
+/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py:1787: UserWarning: Implicit dimension choice for softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+Epoch 3/15: Training loss = 2.01988067410209
+Epoch 4/15: Training loss = 1.9798989295959473
+Epoch 5/15: Training loss = 1.9288758039474487
+Epoch 6/15: Training loss = 1.9189144481312146
+Epoch 7/15: Training loss = 1.9220283248207786
+Epoch 8/15: Training loss = 1.9247839775952427
+Epoch 9/15: Training loss = 1.8964634375138716
+Epoch 10/15: Training loss = 1.8541431643746116
+Epoch 11/15: Training loss = 1.7927749698812312
+Epoch 12/15: Training loss = 1.7700307044115933
+Epoch 13/15: Training loss = 1.804906509139321
+Epoch 14/15: Training loss = 1.7631754766811023
+Epoch 15/15: Training loss = 1.7904381968758323
+Test Loss: 1.8915
+Test Accuracy: 56.17%
+Traceback (most recent call last):
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/src/model.py", line 215, in <module>
+    target_layer=model.conv3
+                 ^^^^^^^^^^^
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1976, in __getattr__
+    raise AttributeError(
+        f"'{type(self).__name__}' object has no attribute '{name}'"
+    )
+AttributeError: 'CNN' object has no attribute 'conv3'

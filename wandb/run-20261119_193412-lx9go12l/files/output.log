@@ -1,0 +1,53 @@
+Epoch 1/15: Training loss = 2.2477029236880215
+/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py:1787: UserWarning: Implicit dimension choice for softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+Epoch 2/15: Training loss = 2.1184758056293833
+/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py:1787: UserWarning: Implicit dimension choice for softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+Epoch 3/15: Training loss = 2.101106708700007
+Epoch 4/15: Training loss = 2.0523872808976606
+Epoch 5/15: Training loss = 2.0547644333405928
+Epoch 6/15: Training loss = 2.0481115254488858
+Epoch 7/15: Training loss = 2.045248118313876
+Epoch 8/15: Training loss = 2.025549292564392
+Epoch 9/15: Training loss = 1.9701765233820134
+Epoch 10/15: Training loss = 1.9672115282578901
+Epoch 11/15: Training loss = 1.9683306650681929
+Epoch 12/15: Training loss = 1.9026988636363635
+Epoch 13/15: Training loss = 1.9180434617129238
+Epoch 14/15: Training loss = 1.9486583904786543
+Epoch 15/15: Training loss = 1.9262209697203203
+Test Loss: 1.9194
+Test Accuracy: 54.32%
+Predicted font: Grenze-Regular
+Confidence: 14.28%
+Traceback (most recent call last):
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/src/model.py", line 211, in <module>
+    predicted_class, probabilities = visualize_cnn_attention(
+                                     ~~~~~~~~~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<2 lines>...
+        class_names=dataset.classes
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/src/utils/visualize_cnn_attention.py", line 93, in visualize_cnn_attention
+    plt.show()
+    ~~~~~~~~^^
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/matplotlib/pyplot.py", line 646, in show
+    return _get_backend_mod().show(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/matplotlib/backend_bases.py", line 3710, in show
+    cls.mainloop()
+    ~~~~~~~~~~~~^^
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/matplotlib/backends/backend_macosx.py", line 179, in start_main_loop
+    with _allow_interrupt_macos():
+         ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/miniconda3/lib/python3.13/contextlib.py", line 148, in __exit__
+    next(self.gen)
+    ~~~~^^^^^^^^^^
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/matplotlib/backend_bases.py", line 1706, in _allow_interrupt
+    old_sigint_handler(*handler_args)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+KeyboardInterrupt

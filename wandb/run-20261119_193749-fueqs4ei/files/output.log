@@ -1,0 +1,26 @@
+Epoch 1/15:
+/Users/quinnpatwardhan/School/COMP 395/Final Project/src/model.py:61: UserWarning: non-inplace resize is deprecated
+  image = image.resize((IMAGE_SIZE, IMAGE_SIZE))
+Traceback (most recent call last):
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/src/model.py", line 149, in <module>
+    for images, labels in train_dataloader:
+                          ^^^^^^^^^^^^^^^^
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 725, in __next__
+    data = self._next_data()
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 785, in _next_data
+    data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/utils/data/_utils/fetch.py", line 52, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/utils/data/dataset.py", line 443, in __getitems__
+    return [self.dataset[self.indices[idx]] for idx in indices]
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/src/model.py", line 61, in __getitem__
+    image = image.resize((IMAGE_SIZE, IMAGE_SIZE))
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/_tensor.py", line 1046, in resize
+    return Resize.apply(self, sizes)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/autograd/_functions/tensor.py", line 42, in forward
+    raise RuntimeError(
+    ...<11 lines>...
+    )
+RuntimeError: requested resize to (64, 64) ((64, 64) elements in total), but the given tensor has a size of 1x128x128 (16384 elements). autograd's resize can only change the shape of a given tensor, while preserving the number of elements.

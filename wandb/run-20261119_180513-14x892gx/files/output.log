@@ -1,0 +1,26 @@
+Number of font classes: 10
+First 10 classes: ['Amaranth-Regular', 'CrimsonText-SemiBold', 'Fondamento-Italic', 'Grenze-Regular', 'IBMPlexSansArabic-Medium', 'Livvic-Black Italic', 'NewsCycle-Bold', 'SairaSemiCondensed-Medium', 'ScheherazadeNew-Bold', 'SonsieOne-Regular']
+Epoch 1/15:
+Traceback (most recent call last):
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/src/model.py", line 151, in <module>
+    for images, labels in train_dataloader:
+                          ^^^^^^^^^^^^^^^^
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 725, in __next__
+    data = self._next_data()
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 785, in _next_data
+    data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/utils/data/_utils/fetch.py", line 52, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/utils/data/dataset.py", line 443, in __getitems__
+    return [self.dataset[self.indices[idx]] for idx in indices]
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/src/model.py", line 64, in __getitem__
+    image = decode_image(img_path)
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torchvision/io/image.py", line 469, in decode_image
+    input = read_file(str(input))
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torchvision/io/image.py", line 110, in read_file
+    data = torch.ops.image.read_file(str(path))
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/_ops.py", line 1350, in __call__
+    return self._op(*args, **kwargs)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^
+RuntimeError: read_file, /Users/ec2-user/runner/_work/vision/vision/pytorch/vision/torchvision/csrc/io/image/cpu/read_write_file.cpp:79, [Errno 2] No such file or directory: '/Users/quinnpatwardhan/School/COMP 395/Final Project/data/snapshots/SairaSemiCondensed-Medium|A|(-4, -6).png'

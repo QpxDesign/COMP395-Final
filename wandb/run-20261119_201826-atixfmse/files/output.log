@@ -1,0 +1,39 @@
+Epoch 1/30: Training loss = 4.324708141326904
+Epoch 2/30: Training loss = 3.544268186569214
+Epoch 3/30: Training loss = 2.831688377380371
+Epoch 4/30: Training loss = 2.391344566345215
+Epoch 5/30: Training loss = 2.077098751068115
+Epoch 6/30: Training loss = 1.8761780157089234
+Epoch 7/30: Training loss = 1.709404296875
+Epoch 8/30: Training loss = 1.5796724472045898
+Epoch 9/30: Training loss = 1.4705819501876831
+Epoch 10/30: Training loss = 1.3746361660957336
+Epoch 11/30: Training loss = 1.3061687135696411
+Epoch 12/30: Training loss = 1.2395107140541077
+Epoch 13/30: Training loss = 1.1817932739257813
+Epoch 14/30: Training loss = 1.124229841709137
+Epoch 15/30: Training loss = 1.0835644392967223
+Epoch 16/30: Training loss = 1.0334597616195678
+Epoch 17/30: Training loss = 0.9955964965820312
+Epoch 18/30: Training loss = 0.9706146745681763
+Epoch 19/30: Training loss = 0.9397648549079896
+Epoch 20/30: Training loss = 0.908630970954895
+Epoch 21/30: Training loss = 0.8747875123023987
+Epoch 22/30: Training loss = 0.8557376885414123
+Epoch 23/30: Training loss = 0.8279901108741761
+Epoch 24/30: Training loss = 0.8108657512664795
+Epoch 25/30: Training loss = 0.788458193063736
+Epoch 26/30: Training loss = 0.7704032924175263
+Epoch 27/30: Training loss = 0.7508021273612976
+Epoch 28/30: Training loss = 0.7385521969795227
+Epoch 29/30: Training loss = 0.7210542001724243
+Epoch 30/30: Training loss = 0.7027282645702362
+Test Loss: 0.9660
+Test Accuracy: 71.00%
+Predicted font: Nosifer-Regular
+Confidence: 99.20%
+Traceback (most recent call last):
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/src/model.py", line 218, in <module>
+    predicted_class, probabilities = visualize_cnn_attention(
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable NoneType object

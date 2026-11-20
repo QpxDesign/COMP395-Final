@@ -1,0 +1,32 @@
+{"time":"2026-11-19T19:24:07.854281-08:00","level":"INFO","msg":"wandb-core"}
+{"time":"2026-11-19T19:24:07.854358-08:00","level":"INFO","msg":"stream: starting","core version":"0.31.0"}
+{"time":"2026-11-19T19:24:07.854802-08:00","level":"INFO","msg":"stream: created new stream","id":"6fj7m4mw"}
+{"time":"2026-11-19T19:24:07.854832-08:00","level":"INFO","msg":"handler: started"}
+{"time":"2026-11-19T19:24:07.854942-08:00","level":"INFO","msg":"stream: started"}
+{"time":"2026-11-19T19:24:07.854963-08:00","level":"INFO","msg":"sender: started"}
+{"time":"2026-11-19T19:24:07.854955-08:00","level":"INFO","msg":"writer: started","stream_id":"6fj7m4mw"}
+{"time":"2026-11-19T19:24:08.37498-08:00","level":"INFO","msg":"filestream: sending request","total_files":1,"console_offset":0,"console_lines":1}
+{"time":"2026-11-19T19:24:08.517225-08:00","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-11-19T19:24:23.376686-08:00","level":"INFO","msg":"filestream: sending request","total_files":2,"events_offset":0,"events_lines":1,"console_offset":0,"console_lines":2,"uploaded_len":2}
+{"time":"2026-11-19T19:24:23.988912-08:00","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-11-19T19:24:38.383313-08:00","level":"INFO","msg":"filestream: sending request","total_files":4,"history_offset":0,"history_lines":2,"events_offset":1,"events_lines":2,"console_offset":2,"console_lines":2}
+{"time":"2026-11-19T19:24:38.69919-08:00","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-11-19T19:24:53.380755-08:00","level":"INFO","msg":"filestream: sending request","total_files":4,"history_offset":2,"history_lines":2,"events_offset":3,"events_lines":1,"console_offset":3,"console_lines":3}
+{"time":"2026-11-19T19:24:53.763138-08:00","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-11-19T19:25:08.376736-08:00","level":"INFO","msg":"filestream: sending request","total_files":3,"history_offset":4,"history_lines":2,"console_offset":5,"console_lines":3}
+{"time":"2026-11-19T19:25:08.859729-08:00","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-11-19T19:25:23.379332-08:00","level":"INFO","msg":"filestream: sending request","total_files":4,"history_offset":6,"history_lines":2,"events_offset":4,"events_lines":2,"console_offset":7,"console_lines":3}
+{"time":"2026-11-19T19:25:23.682737-08:00","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-11-19T19:25:38.377052-08:00","level":"INFO","msg":"filestream: sending request","total_files":4,"history_offset":8,"history_lines":2,"events_offset":6,"events_lines":1,"console_offset":9,"console_lines":3}
+{"time":"2026-11-19T19:25:38.819807-08:00","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-11-19T19:25:53.383671-08:00","level":"INFO","msg":"filestream: sending request","total_files":4,"history_offset":10,"history_lines":2,"events_offset":7,"events_lines":1,"console_offset":11,"console_lines":3}
+{"time":"2026-11-19T19:25:53.763657-08:00","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-11-19T19:26:08.378638-08:00","level":"INFO","msg":"filestream: sending request","total_files":4,"history_offset":12,"history_lines":1,"events_offset":8,"events_lines":1,"console_offset":13,"console_lines":2}
+{"time":"2026-11-19T19:26:08.757908-08:00","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-11-19T19:26:12.866754-08:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-11-19T19:26:12.868288-08:00","level":"INFO","msg":"filestream: sending request","total_files":3,"history_offset":13,"history_lines":2,"console_offset":14,"console_lines":3,"uploaded_len":3,"complete":true,"exit_code":0}
+{"time":"2026-11-19T19:26:13.033151-08:00","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-11-19T19:26:13.03336-08:00","level":"INFO","msg":"stream: finishing up"}
+{"time":"2026-11-19T19:26:13.033391-08:00","level":"INFO","msg":"handler: closed"}
+{"time":"2026-11-19T19:26:13.033602-08:00","level":"INFO","msg":"sender: closed"}
+{"time":"2026-11-19T19:26:13.033606-08:00","level":"INFO","msg":"stream: all finished"}

@@ -1,0 +1,47 @@
+2026-11-19 20:12:12,838 INFO    MainThread:90350 [wandb_setup.py:_flush():81] Current SDK version is 0.31.0
+2026-11-19 20:12:12,838 INFO    MainThread:90350 [wandb_setup.py:_flush():81] Configure stats pid to 90350
+2026-11-19 20:12:12,838 INFO    MainThread:90350 [wandb_setup.py:_flush():81] Loading settings from environment variables
+2026-11-19 20:12:12,838 INFO    MainThread:90350 [wandb_init.py:setup_run_log_directory():740] Logging user logs to /Users/quinnpatwardhan/School/COMP 395/Final Project/wandb/run-20261119_201212-81e4r5cr/logs/debug.log
+2026-11-19 20:12:12,838 INFO    MainThread:90350 [wandb_init.py:setup_run_log_directory():741] Logging internal logs to /Users/quinnpatwardhan/School/COMP 395/Final Project/wandb/run-20261119_201212-81e4r5cr/logs/debug-internal.log
+2026-11-19 20:12:12,838 INFO    MainThread:90350 [wandb_init.py:init():784] calling init triggers
+2026-11-19 20:12:12,838 INFO    MainThread:90350 [wandb_init.py:init():789] wandb.init called with sweep_config: {}
+config: {'num_epochs': 10, 'learning_rate': 0.0001, 'weight_decay': 0.01, 'optimizer': 'Adam', 'loss': 'CrossEntropyLoss', 'scheduler': 'CosineAnnealingLR', 'model': 'Sample_CNN', 'image_size': 64, 'dataset': '100 (interval=60) images each of 100 fonts', 'classes': ['AguDisplay-Uzo', 'AlbertSans-Italic', 'AlegreyaSans-Black', 'Aleo-Italic', 'AntonSC-Regular', 'Arvo-Bold', 'AsapSharp-Italic', 'BIZUDPGothic-Bold', 'BacasimeAntique-Regular', 'Bahiana-Regular', 'Baloo2-Regular', 'BarlowCondensed-Bold', 'BaskervvilleSC-Regular', 'BeauRivage-Regular', 'BriemHand-Thin', 'Catamaran-Thin', 'ChakraPetch-Italic', 'Coda-ExtraBold', 'CrimsonText-SemiBold Italic', 'DeliusUnicase-Bold', 'Dongle-Regular', 'Dorsa-Regular', 'EncodeSansExpanded-Black', 'Epilogue-Italic', 'FiraSansCondensed-Medium Italic', 'FrancoisOne-Regular', 'GasoekOne-Regular', 'Genos-Thin', 'GoblinOne-Regular', 'Gorditas-Regular', 'GothicA1-ExtraBold', 'HinaMincho-Regular', 'HindColombo-SemiBold', 'HindKochi-SemiBold', 'IBMPlexSerif-SemiBold', 'IosevkaCharon-Light', 'Itim-Regular', 'Kablammo-Regular', 'Kanchenjunga-Medium', 'Kedebideri-Black', 'KellySlab-Regular', 'Khand-SemiBold', 'KleeOne-Regular', 'Krub-ExtraLight Italic', 'LisuBosa-ExtraLight Italic', 'MPLUS1-Thin', 'Monofett-Regular', 'MsMadi-Regular', 'Mukta-SemiBold', 'Nosifer-Regular', 'NotoNaskhArabic-Regular', 'NotoSansGrantha-Regular', 'NotoSansHebrew-Thin', 'NotoSansKannada-Regular', 'NotoSansLepcha-Regular', 'NotoSansPalmyrene-Regular', 'NotoSansPauCinHau-Regular', 'NotoSansShavian-Regular', 'NotoSerif-Italic', 'NotoSerifMyanmar-Light', 'Oswald-Regular', 'PTSansNarrow-Bold', 'Pavanam-Regular', 'Playfair-5pt SemiExpanded Light', 'PlaywriteAT-Regular', 'PlaywriteAUTASGuides-Regular', 'PlaywriteHR-Regular', 'Poppins-ExtraLight', 'Prompt-Bold', 'Prompt-Light', 'Prompt-SemiBold Italic', 'Puritan-Regular', 'RedactedScript-Light', 'Rokkitt-SemiBold', 'Sacramento-Regular', 'SairaExtraCondensed-Light', 'SansationLight-Light', 'Sarabun-ExtraBold Italic', 'SedanSC-Regular', 'Sekuya-Regular', 'Shizuru-Regular', 'SignikaNegativeSC-SemiBold', 'SixtyfourConvergence-Regular', 'Slabo13px-Regular', 'Slabo27px-Regular', 'SpecialGothicCondensedOne-Regular', 'Spectral-Italic', 'TASAOrbiter-Regular', 'Taviraj-Bold Italic', 'Tomorrow-ExtraBold Italic', 'Tomorrow-SemiBold Italic', 'Tomorrow-Thin', 'Tourney-Thin Italic', 'Trirong-Black', 'VinaSans-Regular', 'Volkhov-Bold', 'WixMadeforText-ExtraBold', 'WixMadeforText-Regular', 'Yantramanav-Thin', 'YuseiMagic-Regular'], 'notes': '', '_wandb': {}}
+2026-11-19 20:12:12,838 INFO    MainThread:90350 [wandb_init.py:init():832] starting backend
+2026-11-19 20:12:12,838 INFO    MainThread:90350 [wandb_init.py:init():847] sending inform_init request
+2026-11-19 20:12:12,840 INFO    MainThread:90350 [wandb_init.py:init():852] backend started and connected
+2026-11-19 20:12:12,855 INFO    MainThread:90350 [wandb_init.py:init():922] updated telemetry
+2026-11-19 20:12:12,905 INFO    MainThread:90350 [wandb_init.py:init():940] communicating run to backend with 90.0 second timeout
+2026-11-19 20:12:13,433 INFO    MainThread:90350 [wandb_init.py:init():977] starting run threads in backend
+2026-11-19 20:12:13,480 INFO    MainThread:90350 [wandb_run.py:_console_start():2528] atexit reg
+2026-11-19 20:12:13,480 INFO    MainThread:90350 [wandb_run.py:_redirect():2378] redirect: wrap_raw
+2026-11-19 20:12:13,480 INFO    MainThread:90350 [wandb_run.py:_redirect():2447] Wrapping output streams.
+2026-11-19 20:12:13,480 INFO    MainThread:90350 [wandb_run.py:_redirect():2470] Redirects installed.
+2026-11-19 20:12:13,481 INFO    MainThread:90350 [wandb_init.py:init():1015] run started, returning control to user process
+2026-11-19 20:13:03,858 INFO    wandb-AsyncioManager-main:90350 [service_client.py:_forward_responses():122] [no run ID] Reached EOF.
+2026-11-19 20:13:03,858 INFO    wandb-AsyncioManager-main:90350 [mailbox.py:close():154] [no run ID] Closing mailbox, abandoning 1 handles.
+2026-11-19 20:13:03,859 ERROR   wandb-AsyncioManager-main:90350 [asyncio_manager.py:fn_wrap_exceptions():197] Uncaught exception in run_soon callback.
+Traceback (most recent call last):
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/wandb/sdk/lib/asyncio_manager.py", line 195, in fn_wrap_exceptions
+    await fn()
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/wandb/sdk/lib/run_messages.py", line 90, in loop
+    await asyncio_compat.race(
+    ...<2 lines>...
+    )
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/wandb/sdk/lib/asyncio_compat.py", line 279, in race
+    async with open_task_group(race=True) as tg:
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.13/contextlib.py", line 221, in __aexit__
+    await anext(self.gen)
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/wandb/sdk/lib/asyncio_compat.py", line 241, in open_task_group
+    await task_group._wait_all(race=race, timeout=exit_timeout)
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/wandb/sdk/lib/asyncio_compat.py", line 181, in _wait_all
+    raise exc
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/wandb/sdk/lib/run_messages.py", line 113, in _print_all
+    result = await handle.wait_async(timeout=None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/wandb/sdk/mailbox/mailbox_handle.py", line 127, in wait_async
+    response = await self._handle.wait_async(timeout=timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/wandb/sdk/mailbox/response_handle.py", line 123, in wait_async
+    raise HandleAbandonedError()
+wandb.sdk.mailbox.mailbox_handle.HandleAbandonedError

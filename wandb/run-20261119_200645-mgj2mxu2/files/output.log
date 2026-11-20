@@ -1,0 +1,14 @@
+Epoch 1/10: Training loss = 4.599839847564697
+/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py:1787: UserWarning: Implicit dimension choice for softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+Epoch 2/10: Training loss = 4.594910896301269
+/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py:1787: UserWarning: Implicit dimension choice for softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+Epoch 3/10: Training loss = 4.594305648803711
+Epoch 4/10: Training loss = 4.593726722717285
+Epoch 5/10: Training loss = 4.593341373443604
+Traceback (most recent call last):
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/src/model.py", line 174, in <module>
+    train_preds.extend(outputs.argmax(dim=1).cpu().tolist())
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+KeyboardInterrupt

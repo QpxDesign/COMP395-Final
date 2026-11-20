@@ -1,0 +1,1 @@
+{"epoch":15,"train_acc":0.2581143740340031,"train_val_gap":-17.64312019386723,"test/loss":1.9623100757598877,"_wandb":{"runtime":43},"test/acc":0.17901234567901234,"learning_rate":0,"train/loss":1.8956034264571884,"val_acc":17.901234567901234,"train/acc":0.2581143740340031,"_step":14,"_runtime":43,"_timestamp":1.795142044838119e+09}

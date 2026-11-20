@@ -1,0 +1,163 @@
+_wandb:
+    value:
+        cli_version: 0.31.0
+        e:
+            01a1f72a-b2d3-7ec1-ac04-621370de0724:
+                codePath: src/model.py
+                codePathLocal: src/model.py
+                email: qpatwardhan@oxy.edu
+                executable: /Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/bin/python
+                git:
+                    commit: 9fcdcfcf1cf11c128b868e7c528502f02718967b
+                    remote: https://github.com/QpxDesign/COMP395-Final.git
+                host: Quinns-MacBook-Pro.local
+                os: macOS-26.6.2-arm64-arm-64bit-Mach-O
+                program: /Users/quinnpatwardhan/School/COMP 395/Final Project/src/model.py
+                python: CPython 3.13.13
+                root: /Users/quinnpatwardhan/School/COMP 395/Final Project
+                startedAt: "2026-11-20T04:15:33.073038Z"
+                writerId: 01a1f72a-b2d3-7ec1-ac04-621370de0724
+        m: []
+        python_version: 3.13.13
+        t:
+            "1":
+                - 1
+                - 5
+                - 41
+                - 53
+            "2":
+                - 1
+                - 5
+                - 41
+                - 53
+            "3":
+                - 13
+                - 16
+            "4": 3.13.13
+            "5": 0.31.0
+            "12": 0.31.0
+            "13": darwin-arm64
+classes:
+    value:
+        - AguDisplay-Uzo
+        - AlbertSans-Italic
+        - AlegreyaSans-Black
+        - Aleo-Italic
+        - AntonSC-Regular
+        - Arvo-Bold
+        - AsapSharp-Italic
+        - BIZUDPGothic-Bold
+        - BacasimeAntique-Regular
+        - Bahiana-Regular
+        - Baloo2-Regular
+        - BarlowCondensed-Bold
+        - BaskervvilleSC-Regular
+        - BeauRivage-Regular
+        - BriemHand-Thin
+        - Catamaran-Thin
+        - ChakraPetch-Italic
+        - Coda-ExtraBold
+        - CrimsonText-SemiBold Italic
+        - DeliusUnicase-Bold
+        - Dongle-Regular
+        - Dorsa-Regular
+        - EncodeSansExpanded-Black
+        - Epilogue-Italic
+        - FiraSansCondensed-Medium Italic
+        - FrancoisOne-Regular
+        - GasoekOne-Regular
+        - Genos-Thin
+        - GoblinOne-Regular
+        - Gorditas-Regular
+        - GothicA1-ExtraBold
+        - HinaMincho-Regular
+        - HindColombo-SemiBold
+        - HindKochi-SemiBold
+        - IBMPlexSerif-SemiBold
+        - IosevkaCharon-Light
+        - Itim-Regular
+        - Kablammo-Regular
+        - Kanchenjunga-Medium
+        - Kedebideri-Black
+        - KellySlab-Regular
+        - Khand-SemiBold
+        - KleeOne-Regular
+        - Krub-ExtraLight Italic
+        - LisuBosa-ExtraLight Italic
+        - MPLUS1-Thin
+        - Monofett-Regular
+        - MsMadi-Regular
+        - Mukta-SemiBold
+        - Nosifer-Regular
+        - NotoNaskhArabic-Regular
+        - NotoSansGrantha-Regular
+        - NotoSansHebrew-Thin
+        - NotoSansKannada-Regular
+        - NotoSansLepcha-Regular
+        - NotoSansPalmyrene-Regular
+        - NotoSansPauCinHau-Regular
+        - NotoSansShavian-Regular
+        - NotoSerif-Italic
+        - NotoSerifMyanmar-Light
+        - Oswald-Regular
+        - PTSansNarrow-Bold
+        - Pavanam-Regular
+        - Playfair-5pt SemiExpanded Light
+        - PlaywriteAT-Regular
+        - PlaywriteAUTASGuides-Regular
+        - PlaywriteHR-Regular
+        - Poppins-ExtraLight
+        - Prompt-Bold
+        - Prompt-Light
+        - Prompt-SemiBold Italic
+        - Puritan-Regular
+        - RedactedScript-Light
+        - Rokkitt-SemiBold
+        - Sacramento-Regular
+        - SairaExtraCondensed-Light
+        - SansationLight-Light
+        - Sarabun-ExtraBold Italic
+        - SedanSC-Regular
+        - Sekuya-Regular
+        - Shizuru-Regular
+        - SignikaNegativeSC-SemiBold
+        - SixtyfourConvergence-Regular
+        - Slabo13px-Regular
+        - Slabo27px-Regular
+        - SpecialGothicCondensedOne-Regular
+        - Spectral-Italic
+        - TASAOrbiter-Regular
+        - Taviraj-Bold Italic
+        - Tomorrow-ExtraBold Italic
+        - Tomorrow-SemiBold Italic
+        - Tomorrow-Thin
+        - Tourney-Thin Italic
+        - Trirong-Black
+        - VinaSans-Regular
+        - Volkhov-Bold
+        - WixMadeforText-ExtraBold
+        - WixMadeforText-Regular
+        - Yantramanav-Thin
+        - YuseiMagic-Regular
+dataset:
+    value: 100 (interval=60) images each of 100 fonts
+image_size:
+    value: 64
+kernel_size:
+    value: 3
+learning_rate:
+    value: 0.0001
+loss:
+    value: CrossEntropyLoss
+model:
+    value: Sample_CNN
+notes:
+    value: ""
+num_epochs:
+    value: 10
+optimizer:
+    value: Adam
+scheduler:
+    value: CosineAnnealingLR
+weight_decay:
+    value: 0.01

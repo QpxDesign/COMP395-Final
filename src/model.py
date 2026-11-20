@@ -1,5 +1,6 @@
 import os
 import pandas as pd
+import torchvision
 from torchvision.io import decode_image
 import torch
 from torch.utils.data import Dataset, DataLoader, Subset
@@ -11,26 +12,20 @@ from utils.evaluate_model import evaluate_model
 from datetime import datetime
 from zoneinfo import ZoneInfo
 import wandb
+import numpy as np
 from architectures.Sample_CNN import CNN
+from architectures.Vision_Transformer import Vision_Transformer
+from utils.visualize_cls_attention import visualize_cls_attention
+from utils.visualize_cnn_attention import visualize_cnn_attention
+from PIL import Image
+
 
 LABEL_FILE = "/Users/quinnpatwardhan/School/COMP 395/Final Project/data/labels.tsv"
 IMG_DIR = "/Users/quinnpatwardhan/School/COMP 395/Final Project/data/snapshots/"
 MODEL_OUT_DIR = "/Users/quinnpatwardhan/School/COMP 395/Final Project/models"
+DATASET_DESCRIPTION = "100 (interval=60) images each of 100 fonts"
 timestamp = datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d_%I%M%p").lower()
-
-MAX_WIDTH = 1920
-MAX_HEIGHT = 1080
-IMAGE_SIZE = 64  # size of images when they go into CNN
-
-
-run = wandb.init(
-    entity="qpatwardhan-occidental-college",   # your account
-    project="Final Project",
-    name=timestamp,
-    group="baseline",
-    config={"experiment": "linear_baseline"},
-    mode=None,
-    )
+IMAGE_SIZE = 64
 
 
 def accuracy(y_true, y_pred):
@@ -63,30 +58,8 @@ class LetterFontDataset(Dataset):
         img_path = os.path.join(self.img_dir, self.img_labels.iloc[idx, 0])
         image = decode_image(img_path)
         label = self.class_to_idx[self.img_labels.iloc[idx, 1]]
-
-        gray = transforms.Grayscale()
-        image = gray(image)
-
-        image = TF.resize(image, [1080, 1920], interpolation=transforms.InterpolationMode.BILINEAR)
-
-        h = TF.get_dimensions(image)[1]
-        w = TF.get_dimensions(image)[2]
-
-        # pad to square
-        side_padding = 0
-        top_padding = 0
-        if h > w:  # pad sides to equal height
-            side_padding = int((h-w) / 2)  # n
-        elif w > h:
-            top_padding = int((w-h) / 2)
-        else:  # image is already square
-            return image.float() / 255.0, label
-
-        pad_transform = transforms.Pad((side_padding, top_padding))
-        image = pad_transform(image)
-        resize = transforms.Resize((IMAGE_SIZE, IMAGE_SIZE))
-        image = resize(image)
-
+        transform = transforms.Resize((IMAGE_SIZE, IMAGE_SIZE))
+        image = transform(image)
         image = image.float() / 255.0
 
         return image, label
@@ -130,17 +103,47 @@ plt.imshow(np.transpose(torchvision.utils.make_grid(
     images[:25], normalize=True, padding=1, nrow=5).numpy(), (1, 2, 0)))
 plt.axis('off')
 plt.show()
+assert "hello" == "goodbye"
 """
 
-
+kernel_size = 3
 device = 'mps'
-model = CNN(num_classes, IMAGE_SIZE).to(device)
-num_epochs = 15
-learning_rate = 0.001
+model = CNN(num_classes, IMAGE_SIZE, kernel_size).to(device)
+
+print(f"Parameters: {sum(p.numel() for p in model.parameters()):,}")
+
+
+num_epochs = 30
+learning_rate = 0.0001
 weight_decay = 0.01
 criterion = torch.nn.CrossEntropyLoss()
 optimizer = torch.optim.Adam(
     model.parameters(), lr=learning_rate, weight_decay=weight_decay)
+
+scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+    optimizer,
+    T_max=num_epochs
+)
+
+run = wandb.init(
+    entity="qpatwardhan-occidental-college",   # your account
+    project="Final Project",
+    name=timestamp,
+    group="baseline",
+    config={"num_epochs": num_epochs,
+            "learning_rate": learning_rate,
+            "weight_decay": weight_decay,
+            "optimizer": "Adam",
+            "loss": "CrossEntropyLoss",
+            "scheduler": "CosineAnnealingLR",
+            "model": "Sample_CNN",
+            "image_size": IMAGE_SIZE,
+            "dataset": DATASET_DESCRIPTION,
+            "classes": dataset.classes,
+            "kernel_size": kernel_size,
+            "notes": ""},
+    mode=None,
+    )
 
 
 train_loss_list = []
@@ -160,7 +163,6 @@ for epoch in range(num_epochs):
     train_loss_list.append(train_loss / len(train_dataloader))
     print(f"Training loss = {train_loss_list[-1]}")
     avg_loss = train_loss / len(train_dataloader)
-    # Log this epoch to wandb (skipped when no run is passed)
     if run is not None:
         model.eval()
         with torch.no_grad():
@@ -203,8 +205,21 @@ for epoch in range(num_epochs):
 
 torch.save(model, f"{MODEL_OUT_DIR}/{timestamp}.pt")
 
+
 a = evaluate_model(model, test_dataloader, criterion, device)
 run.summary["train_acc"] = train_acc
 run.summary["val_acc"] = a[1]
 run.summary["train_val_gap"] = train_acc - a[1]
-run.summary["final_loss"] = train_loss_list[-1]
+
+img = Image.open("/Users/quinnpatwardhan/School/COMP 395/Final Project/data/tests/Nosifer-Regular|A|(2, 40).png").convert("L")
+img = img.resize((IMAGE_SIZE, IMAGE_SIZE))
+image_tensor = transforms.ToTensor()(img).unsqueeze(0).to("mps")
+
+predicted_class, probabilities = visualize_cnn_attention(
+    model=model,
+    img=img,
+    image_tensor=image_tensor,
+    class_names=dataset.classes
+)
+
+print("Predicted font:", dataset.classes[predicted_class])

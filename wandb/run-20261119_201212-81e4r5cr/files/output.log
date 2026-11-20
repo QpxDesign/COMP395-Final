@@ -1,0 +1,23 @@
+Epoch 1/10: Training loss = 4.59552128982544
+/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py:1787: UserWarning: Implicit dimension choice for softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+Epoch 2/10: Training loss = 4.5743665046691895
+/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py:1787: UserWarning: Implicit dimension choice for softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+Epoch 3/10: Training loss = 4.56448225402832
+Epoch 4/10: Training loss = 4.557224334716797
+Epoch 5/10: Training loss = 4.555957210540772
+Epoch 6/10: Training loss = 4.550934432983398
+Epoch 7/10: Training loss = 4.5459801292419435
+Epoch 8/10: Training loss = 4.540624473571778
+Epoch 9/10: Training loss = 4.535304817199707
+Epoch 10/10: Training loss = 4.530888961791992
+Test Loss: 4.5289
+Test Accuracy: 9.93%
+Predicted font: Tomorrow-ExtraBold Italic
+Confidence: 1.82%
+Traceback (most recent call last):
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/src/model.py", line 217, in <module>
+    predicted_class, probabilities = visualize_cnn_attention(
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable NoneType object

@@ -1,0 +1,63 @@
+Epoch 1/50: Training loss = 2.2737272652712734
+/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py:1787: UserWarning: Implicit dimension choice for softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+Epoch 2/50: Training loss = 2.172826420177113
+/Users/quinnpatwardhan/School/COMP 395/Final Project/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py:1787: UserWarning: Implicit dimension choice for softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+Epoch 3/50: Training loss = 2.082774964245883
+Epoch 4/50: Training loss = 1.9839568354866721
+Epoch 5/50: Training loss = 1.9389288317073474
+Epoch 6/50: Training loss = 1.910367564721541
+Epoch 7/50: Training loss = 1.9077730829065496
+Epoch 8/50: Training loss = 1.8693648359992288
+Epoch 9/50: Training loss = 1.840341936458241
+Epoch 10/50: Training loss = 1.8128952654925259
+Epoch 11/50: Training loss = 1.7798773375424473
+Epoch 12/50: Training loss = 1.7438492341475054
+Epoch 13/50: Training loss = 1.7356420213525945
+Epoch 14/50: Training loss = 1.710627404126254
+Epoch 15/50: Training loss = 1.6960632042451338
+Epoch 16/50: Training loss = 1.692603046243841
+Epoch 17/50: Training loss = 1.6903217163952915
+Epoch 18/50: Training loss = 1.6678190556439487
+Epoch 19/50: Training loss = 1.6710414778102527
+Epoch 20/50: Training loss = 1.6435264890844172
+Epoch 21/50: Training loss = 1.6401588266546077
+Epoch 22/50: Training loss = 1.6347044489600442
+Epoch 23/50: Training loss = 1.6413986791263928
+Epoch 24/50: Training loss = 1.631014184518294
+Epoch 25/50: Training loss = 1.6145896261388606
+Epoch 26/50: Training loss = 1.6291109973734075
+Epoch 27/50: Training loss = 1.6358373056758533
+Epoch 28/50: Training loss = 1.597805294123563
+Epoch 29/50: Training loss = 1.6214244799180464
+Epoch 30/50: Training loss = 1.5952654968608508
+Epoch 31/50: Training loss = 1.6029292886907405
+Epoch 32/50: Training loss = 1.6028270287947222
+Epoch 33/50: Training loss = 1.5990773764523594
+Epoch 34/50: Training loss = 1.589002414183183
+Epoch 35/50: Training loss = 1.5832020477815107
+Epoch 36/50: Training loss = 1.5794654000889172
+Epoch 37/50: Training loss = 1.5793442617763171
+Epoch 38/50: Training loss = 1.5837257992137561
+Epoch 39/50: Training loss = 1.5748038617047397
+Epoch 40/50: Training loss = 1.5664300159974531
+Epoch 41/50: Training loss = 1.5625380711121992
+Epoch 42/50: Training loss = 1.5676521821455522
+Epoch 43/50: Training loss = 1.5725982514294712
+Epoch 44/50: Training loss = 1.5678715164011174
+Epoch 45/50: Training loss = 1.5654664473100142
+Epoch 46/50: Training loss = 1.5710022341121326
+Epoch 47/50: Training loss = 1.5542731826955622
+Epoch 48/50: Training loss = 1.559873570095409
+Epoch 49/50: Training loss = 1.5639097582210193
+Epoch 50/50: Training loss = 1.5532371347600764
+Test Loss: 1.6083
+Test Accuracy: 90.12%
+Predicted font: NewsCycle-Bold
+Confidence: 22.94%
+Traceback (most recent call last):
+  File "/Users/quinnpatwardhan/School/COMP 395/Final Project/src/model.py", line 217, in <module>
+    predicted_class, probabilities = visualize_cnn_attention(
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable NoneType object
