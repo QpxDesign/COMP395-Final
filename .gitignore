@@ -2,6 +2,7 @@ data/fonts/*
 data/filtered_fonts/*
 data/snapshots/*
 data/tests/*
+data/validation/*
 data/labels.tsv
 **/.DS_Store
 models/*

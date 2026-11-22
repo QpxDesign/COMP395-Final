@@ -23,10 +23,11 @@ from PIL import Image
 LABEL_FILE = "/Users/quinnpatwardhan/School/COMP 395/Final Project/data/labels.tsv"
 IMG_DIR = "/Users/quinnpatwardhan/School/COMP 395/Final Project/data/snapshots/"
 MODEL_OUT_DIR = "/Users/quinnpatwardhan/School/COMP 395/Final Project/models"
-DATASET_DESCRIPTION = "100 (interval=60) images each of 100 fonts"
+DATASET_DESCRIPTION = "225 (interval=60) images each of 100 fonts"
 timestamp = datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d_%I%M%p").lower()
 IMAGE_SIZE = 48
-
+BATCH_SIZE = 64
+LETTER = "a"
 
 def accuracy(y_true, y_pred):
     """Compute classification accuracy."""
@@ -81,13 +82,13 @@ test_data = Subset(dataset, test_indices)
 # Split dataset indices (80% training, 20% testing)
 train_dataloader = DataLoader(
     training_data,
-    batch_size=128,
+    batch_size=BATCH_SIZE,
     shuffle=True
 )
 
 test_dataloader = DataLoader(
     test_data,
-    batch_size=128,
+    batch_size=BATCH_SIZE,
     shuffle=False
 )
 
@@ -141,6 +142,8 @@ run = wandb.init(
             "dataset": DATASET_DESCRIPTION,
             "classes": dataset.classes,
             "kernel_size": kernel_size,
+            "batch_size": BATCH_SIZE,
+            "letter": LETTER,
             "notes": ""},
     mode=None,
     )
@@ -210,16 +213,3 @@ a = evaluate_model(model, test_dataloader, criterion, device)
 run.summary["train_acc"] = train_acc
 run.summary["val_acc"] = a[1]
 run.summary["train_val_gap"] = train_acc - a[1]
-
-img = Image.open("/Users/quinnpatwardhan/School/COMP 395/Final Project/data/tests/Nosifer-Regular|A|(2, 40).png").convert("L")
-img = img.resize((IMAGE_SIZE, IMAGE_SIZE))
-image_tensor = transforms.ToTensor()(img).unsqueeze(0).to("mps")
-
-predicted_class, probabilities = visualize_cnn_attention(
-    model=model,
-    img=img,
-    image_tensor=image_tensor,
-    class_names=dataset.classes
-)
-
-print("Predicted font:", dataset.classes[predicted_class])

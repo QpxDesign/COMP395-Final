@@ -2,3 +2,4 @@
 - https://huggingface.co/datasets/wendlerc/RenderedText
 - https://huggingface.co/vogloblinsky/addart-billboards
 - https://www.tnt.uni-hannover.de/en/project/feature_evaluation/
+- https://www.quora.com/Which-letters-show-the-most-graphic-variance-across-different-fonts-and-which-tend-to-be-more-similar

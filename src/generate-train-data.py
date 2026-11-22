@@ -14,28 +14,29 @@ from utils.filter_fonts import filter_fonts
 # Multi-threaded: 41.639sec for 1000 images = ~0.041639 sec per image
 
 
-MODE = "random"  # options: 'random'/'interval'
-IMAGE_OUTPUT_DIR = "/Users/quinnpatwardhan/School/COMP 395/Final Project/data/tests/"
+MODE = "interval"  # options: 'random'/'interval'
+IMAGE_OUTPUT_DIR = "/Users/quinnpatwardhan/School/COMP 395/Final Project/data/snapshots/"
 ALPHABET = list("ABCDEFHIJKLMNOPQRSTUVWXYZabcdefhijklmnopqrstuvwxyz")
-NUM_SAMPLES = 5  # number of different angles captured per letter per font
+NUM_SAMPLES = 225  # number of different angles captured per letter per font
+interval = 60
 
 FONT_RESOLUTION = 400
 OUTPUT_RESOLUTION = 128
 fonts = load_fonts(FONT_RESOLUTION)
 
+
 jobs = []
 
 for font in filter(filter_fonts, fonts):
     formatted_fontname = f"{font.getname()[0].replace(' ', '')}-{font.getname()[1]}"
-    for letter in ALPHABET[0:1]:
+    im_a_shit_programmer = ['a']
+    for letter in im_a_shit_programmer:
         try:
             img = render_text(letter, font, FONT_RESOLUTION)
             img_np = np.ascontiguousarray(img)
         except KeyError:
             print("key error")
             break
-
-        interval = 60
         if MODE == "random":
             for i in range(NUM_SAMPLES):
                 angles = (random.randint(-interval, interval), random.randint(-interval, interval)) # azimuth, elevation
@@ -60,7 +61,7 @@ def render_job(args):
 
 
 if __name__ == '__main__':
-    num_workers = 5
+    num_workers = 8
     with ProcessPoolExecutor(
         max_workers=num_workers,
         mp_context=mp.get_context("spawn"),

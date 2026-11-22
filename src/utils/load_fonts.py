@@ -16,15 +16,9 @@ def load_fonts(resolution):
     font_paths = []
     for file in os.listdir(ROOT_DIR):
         path = ROOT_DIR+"/"+file
-        if not os.path.isdir(path):
+        if not file.split(".")[-1] == "ttf":
             continue
-        sub = os.listdir(path)
-        r = random.randint(0, 0)  # include all of fonts
-        if r == 0:
-            for f in sub:
-                if not f.split(".")[-1] == "ttf":
-                    continue
-                font_paths.append(path+"/"+f)
+        font_paths.append(path)
     fonts = []
     for font_path in font_paths:
         try:

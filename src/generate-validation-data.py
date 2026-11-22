@@ -1,12 +1,13 @@
 from datasets import load_dataset
 import cv2
 import numpy as np
-from utils.filter_fonts import filter_fonts
-import utils.load_fonts as load_fonts
-import utils.text_to_image as text_to_image
+from utils.load_fonts import load_fonts
+from utils.text_to_image import render_text
+from utils.get_random_font import get_random_font
+from tqdm import tqdm
 
 FONT_RESOLUTION = 400
-fonts = load_fonts.load_fonts(FONT_RESOLUTION)
+fonts = load_fonts(FONT_RESOLUTION)
 OUT = "/Users/quinnpatwardhan/School/COMP 395/Final Project/data/validation"
 # Another approach might be to just extract bounds/the perspective warp itself
 # and then feed that in my camera, but this seems more complete / direct
@@ -66,11 +67,13 @@ def crop_letter(image):
 
 
 ds = load_dataset("vogloblinsky/addart-billboards")
-for font in filter(filter_fonts, fonts):
-    print(font.getname())
+
+for sample in tqdm(ds['train']):
+    font = get_random_font(FONT_RESOLUTION)
+    formatted_fontname = f"{font.getname()[0].replace(' ', '')}-{font.getname()[1]}"
     OUTPUT_RESOLUTION = 128
     letter = "A"
-    font_img = text_to_image.render_text(letter, font, FONT_RESOLUTION)
+    font_img = render_text(letter, font, FONT_RESOLUTION)
     font_img_cv2 = cv2.cvtColor(np.array(font_img), cv2.COLOR_RGB2BGR)
     font_img_cv2 = cv2.copyMakeBorder(
         src=font_img_cv2,
@@ -106,5 +109,6 @@ for font in filter(filter_fonts, fonts):
     gray = cv2.cvtColor(cropped, cv2.COLOR_BGR2GRAY)
     _, out = cv2.threshold(gray, 254, 255, cv2.THRESH_BINARY)
 
-    cv2.imwrite(f"{OUT}/1.png", out)
-    break
+    n = sample['mask_path'].split("/")[-1].replace(".png", "")
+
+    cv2.imwrite(f"{OUT}/{formatted_fontname}_{n}.png", out)
