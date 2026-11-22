@@ -5,3 +5,6 @@ data/tests/*
 data/labels.tsv
 **/.DS_Store
 models/*
+.venv
+.venv/*
+wandb/*

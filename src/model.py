@@ -25,7 +25,7 @@ IMG_DIR = "/Users/quinnpatwardhan/School/COMP 395/Final Project/data/snapshots/"
 MODEL_OUT_DIR = "/Users/quinnpatwardhan/School/COMP 395/Final Project/models"
 DATASET_DESCRIPTION = "100 (interval=60) images each of 100 fonts"
 timestamp = datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d_%I%M%p").lower()
-IMAGE_SIZE = 64
+IMAGE_SIZE = 48
 
 
 def accuracy(y_true, y_pred):

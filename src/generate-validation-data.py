@@ -1,0 +1,110 @@
+from datasets import load_dataset
+import cv2
+import numpy as np
+from utils.filter_fonts import filter_fonts
+import utils.load_fonts as load_fonts
+import utils.text_to_image as text_to_image
+
+FONT_RESOLUTION = 400
+fonts = load_fonts.load_fonts(FONT_RESOLUTION)
+OUT = "/Users/quinnpatwardhan/School/COMP 395/Final Project/data/validation"
+# Another approach might be to just extract bounds/the perspective warp itself
+# and then feed that in my camera, but this seems more complete / direct
+
+import cv2
+import numpy as np
+
+def crop_letter(image):
+    # 1. Detect green background
+    hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
+
+    green_mask = cv2.inRange(
+        hsv,
+        np.array([45, 150, 100]),
+        np.array([85, 255, 255])
+    )
+
+    # Find largest green contour
+    contours, _ = cv2.findContours(
+        green_mask,
+        cv2.RETR_EXTERNAL,
+        cv2.CHAIN_APPROX_SIMPLE
+    )
+
+    if not contours:
+        return None
+
+    green_contour = max(contours, key=cv2.contourArea)
+
+    # Bounding box of green region
+    x, y, w, h = cv2.boundingRect(green_contour)
+    roi = image[y:y+h, x:x+w]
+
+    # 2. Isolate white pixels (the letter)
+    roi_hsv = cv2.cvtColor(roi, cv2.COLOR_BGR2HSV)
+
+    white_mask = cv2.inRange(
+        roi_hsv,
+        np.array([0, 0, 150]),
+        np.array([180, 100, 255])
+    )
+
+    # 3. Find connected components
+    num_labels, labels, stats, centroids = \
+        cv2.connectedComponentsWithStats(white_mask, 8)
+
+    if num_labels <= 1:
+        return None
+
+    # Ignore background and select largest component
+    largest = 1 + np.argmax(stats[1:, cv2.CC_STAT_AREA])
+
+    lx, ly, lw, lh, area = stats[largest]
+
+    # 4. Crop original image to the letter's bounding box
+    return roi[ly:ly+lh, lx:lx+lw]
+
+
+ds = load_dataset("vogloblinsky/addart-billboards")
+for font in filter(filter_fonts, fonts):
+    print(font.getname())
+    OUTPUT_RESOLUTION = 128
+    letter = "A"
+    font_img = text_to_image.render_text(letter, font, FONT_RESOLUTION)
+    font_img_cv2 = cv2.cvtColor(np.array(font_img), cv2.COLOR_RGB2BGR)
+    font_img_cv2 = cv2.copyMakeBorder(
+        src=font_img_cv2,
+        top=50,
+        bottom=50,
+        left=50,
+        right=50,
+        borderType=cv2.BORDER_CONSTANT,
+        value=[0, 0, 0]
+    )
+    font_img_cv2[np.all(font_img_cv2 == (0, 0, 0), axis=-1)] = (0, 254, 0)
+    sample = ds['train'][0]
+    background = cv2.cvtColor(np.array(sample['image']), cv2.COLOR_RGB2BGR)
+    dst = np.float32(sample['panels'][0]['corners'])
+    h = sample['height']
+    w = sample['width']
+    src = np.float32([
+        [0, 0],
+        [w, 0],
+        [w, h],
+        [0, h]
+    ])
+    H = cv2.getPerspectiveTransform(src, dst)
+    warped = cv2.warpPerspective(
+        font_img_cv2, H,
+        (background.shape[1], background.shape[0])
+    )
+
+    mask = np.zeros(background.shape[:2], dtype=np.uint8)
+    cv2.fillConvexPoly(mask, dst.astype(np.int32), 255)
+    background[mask == 255] = warped[mask == 255]
+    cropped = crop_letter(background)
+    gray = cv2.cvtColor(cropped, cv2.COLOR_BGR2GRAY)
+    _, out = cv2.threshold(gray, 254, 255, cv2.THRESH_BINARY)
+
+    cv2.imwrite(f"{OUT}/1.png", out)
+    break
