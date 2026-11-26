@@ -53,8 +53,7 @@ def create_textured_quad(o3d_image, height=1.0):
 # --------------------------------------------------
 
 font_path = (
-    "/Users/quinnpatwardhan/School/COMP 395/Final Project/"
-    "data/fonts/roboto/Roboto[wdth,wght].ttf"
+    "./data/fonts/Roboto[wdth,wght].ttf"
 )
 
 img = Image.new("RGB", (200, 200), (0, 0, 0))

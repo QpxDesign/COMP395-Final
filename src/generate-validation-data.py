@@ -4,17 +4,30 @@ import numpy as np
 from utils.load_fonts import load_fonts
 from utils.text_to_image import render_text
 from utils.get_random_font import get_random_font
-from tqdm import tqdm
+import multiprocessing as mp
+from concurrent.futures import ProcessPoolExecutor
+from utils.resize_image import resize_image
+import random
+import os
 
 FONT_RESOLUTION = 400
 fonts = load_fonts(FONT_RESOLUTION)
-OUT = "/Users/quinnpatwardhan/School/COMP 395/Final Project/data/validation"
+ALPHABET = list("ABCDEFHIJKLMNOPQRSTUVWXYZabcdefhijklmnopqrstuvwxyz")
+OUT = "./data/validation"
 # Another approach might be to just extract bounds/the perspective warp itself
 # and then feed that in my camera, but this seems more complete / direct
 
-import cv2
-import numpy as np
+# make directories for each letter
+for letter in ALPHABET:
+    try:
+        if letter.islower():
+            os.makedirs(f"{OUT}/lower_{letter}")
+        else:
+            os.makedirs(f"{OUT}/upper_{letter}")
+    except:
+        continue
 
+# TODO: resize/pad to square
 def crop_letter(image):
     # 1. Detect green background
     hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
@@ -63,16 +76,23 @@ def crop_letter(image):
     lx, ly, lw, lh, area = stats[largest]
 
     # 4. Crop original image to the letter's bounding box
-    return roi[ly:ly+lh, lx:lx+lw]
+    cropped = roi[ly:ly+lh, lx:lx+lw]
+
+    return cropped
 
 
-ds = load_dataset("vogloblinsky/addart-billboards")
+def render_job(props):
+    sample_img = props[0]
+    sample_panels = props[1]
+    sample_name = props[2]
+    h = props[3]
+    w = props[4]
 
-for sample in tqdm(ds['train']):
     font = get_random_font(FONT_RESOLUTION)
     formatted_fontname = f"{font.getname()[0].replace(' ', '')}-{font.getname()[1]}"
     OUTPUT_RESOLUTION = 128
-    letter = "A"
+    letter = random.choice(list("ABCDEFHIJKLMNOPQRSTUVWXYZabcdefhijklmnopqrstuvwxyz"))
+    # letter = "A"
     font_img = render_text(letter, font, FONT_RESOLUTION)
     font_img_cv2 = cv2.cvtColor(np.array(font_img), cv2.COLOR_RGB2BGR)
     font_img_cv2 = cv2.copyMakeBorder(
@@ -84,12 +104,14 @@ for sample in tqdm(ds['train']):
         borderType=cv2.BORDER_CONSTANT,
         value=[0, 0, 0]
     )
+
     font_img_cv2[np.all(font_img_cv2 == (0, 0, 0), axis=-1)] = (0, 254, 0)
-    sample = ds['train'][0]
-    background = cv2.cvtColor(np.array(sample['image']), cv2.COLOR_RGB2BGR)
-    dst = np.float32(sample['panels'][0]['corners'])
-    h = sample['height']
-    w = sample['width']
+    background = cv2.cvtColor(np.array(sample_img), cv2.COLOR_RGB2BGR)
+    try:
+        dst = np.float32(sample_panels[0]['corners'])
+    except:
+        return
+
     src = np.float32([
         [0, 0],
         [w, 0],
@@ -109,6 +131,46 @@ for sample in tqdm(ds['train']):
     gray = cv2.cvtColor(cropped, cv2.COLOR_BGR2GRAY)
     _, out = cv2.threshold(gray, 254, 255, cv2.THRESH_BINARY)
 
-    n = sample['mask_path'].split("/")[-1].replace(".png", "")
+    resized = resize_image(out, (OUTPUT_RESOLUTION, OUTPUT_RESOLUTION))
 
-    cv2.imwrite(f"{OUT}/{formatted_fontname}_{n}.png", out)
+    if letter.islower():
+        cv2.imwrite(f"{OUT}/lower_{letter}/{formatted_fontname}_{sample_name}.png", resized)
+    else:
+        cv2.imwrite(f"{OUT}/upper_{letter}/{formatted_fontname}_{sample_name}.png", resized)
+
+
+def create_jobs_from_dataset(ds):
+    jobs = []
+    for s in ds:
+        if 'panels' not in s or len(s['panels']) == 0:
+            continue
+        if 'image' not in s:
+            continue
+        h = s['height']
+        w = s['width']
+        n = s['mask_path'].split("/")[-1].replace(".png", "")
+        a = (s['image'], s['panels'], n, h, w)
+        jobs.append(a)
+    return jobs
+
+
+if __name__ == '__main__':
+    jobs = []
+    index = 0
+    ds = load_dataset("vogloblinsky/addart-billboards")
+    jobs += create_jobs_from_dataset(ds['train'])
+    jobs += create_jobs_from_dataset(ds['test'])
+    jobs += create_jobs_from_dataset(ds['validation'])
+    print(len(jobs))
+
+    num_workers = 15
+    with ProcessPoolExecutor(
+        max_workers=num_workers,
+        mp_context=mp.get_context("spawn"),
+    ) as executor:
+
+        results = list(executor.map(
+            render_job,
+            jobs,
+            chunksize=1
+        ))

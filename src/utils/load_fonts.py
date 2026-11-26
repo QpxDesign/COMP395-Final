@@ -2,7 +2,7 @@ import os
 import random
 from PIL import ImageFont
 
-ROOT_DIR = "/Users/quinnpatwardhan/School/COMP 395/Final Project/data/fonts"
+ROOT_DIR = "./data/fonts"
 
 
 def format_font_name(fn):

@@ -2,13 +2,15 @@ import random
 from utils.load_fonts import load_fonts
 from utils.filter_fonts import filter_fonts
 
-ROOT_DIR = "/Users/quinnpatwardhan/School/COMP 395/Final Project/data/fonts"
+
+ROOT_DIR = "./data/fonts"
+
 
 def get_random_font(resolution):
     fonts = load_fonts(resolution)
     valid_font_names = []
     valid_fonts = []
-    with open("/Users/quinnpatwardhan/School/COMP 395/Final Project/data/current_font_list.txt", "r") as f:
+    with open("./data/current_font_list.txt", "r") as f:
         valid_font_names = f.read().split("\n")
 
     for font in filter(filter_fonts, fonts):

@@ -9,16 +9,19 @@ import multiprocessing as mp
 from concurrent.futures import ProcessPoolExecutor
 from utils.open3d_cam import initialize_worker
 from utils.filter_fonts import filter_fonts
+import os
 
 # Single-threaded: 4.969 total for 10 images = ~0.49 sec per image
 # Multi-threaded: 41.639sec for 1000 images = ~0.041639 sec per image
 
 
 MODE = "interval"  # options: 'random'/'interval'
-IMAGE_OUTPUT_DIR = "/Users/quinnpatwardhan/School/COMP 395/Final Project/data/snapshots/"
-ALPHABET = list("ABCDEFHIJKLMNOPQRSTUVWXYZabcdefhijklmnopqrstuvwxyz")
-NUM_SAMPLES = 225  # number of different angles captured per letter per font
-interval = 60
+IMAGE_OUTPUT_DIR = "./data/snapshots"
+ALPHABET = list("ABCDEFHIJKLMNOPQRSTUVWXYZ")
+# ALPHABET = ALPHABET[0:3]
+# ALPHABET = ["A"]
+NUM_SAMPLES = 200  # number of different angles captured per letter per font
+interval = 75
 
 FONT_RESOLUTION = 400
 OUTPUT_RESOLUTION = 128
@@ -27,10 +30,19 @@ fonts = load_fonts(FONT_RESOLUTION)
 
 jobs = []
 
+# make directories for each letter
+for letter in ALPHABET:
+    try:
+        if letter.islower():
+            os.makedirs(f"{IMAGE_OUTPUT_DIR}/lower_{letter}")
+        else:
+            os.makedirs(f"{IMAGE_OUTPUT_DIR}/upper_{letter}")
+    except:
+        continue
+
 for font in filter(filter_fonts, fonts):
     formatted_fontname = f"{font.getname()[0].replace(' ', '')}-{font.getname()[1]}"
-    im_a_shit_programmer = ['a']
-    for letter in im_a_shit_programmer:
+    for letter in ALPHABET:
         try:
             img = render_text(letter, font, FONT_RESOLUTION)
             img_np = np.ascontiguousarray(img)
@@ -54,10 +66,18 @@ for font in filter(filter_fonts, fonts):
 
 
 def render_job(args):
-    img = camera(args[1], 2.5, args[2])
-    new_img = resize_image(img, (OUTPUT_RESOLUTION, OUTPUT_RESOLUTION))
-    cv2.imwrite(f"{IMAGE_OUTPUT_DIR}/{args[0]}", new_img)
-    return
+    try:
+        letter = args[0].split("|")[1]
+        img = camera(args[1], 2.5, args[2])
+        new_img = resize_image(img, (OUTPUT_RESOLUTION, OUTPUT_RESOLUTION))
+        if letter.islower():
+            cv2.imwrite(f"{IMAGE_OUTPUT_DIR}/lower_{letter}/{args[0]}", new_img)
+        else:
+            cv2.imwrite(f"{IMAGE_OUTPUT_DIR}/upper_{letter}/{args[0]}", new_img)
+        return
+    except:
+        print("Error rendering job")
+        return
 
 
 if __name__ == '__main__':

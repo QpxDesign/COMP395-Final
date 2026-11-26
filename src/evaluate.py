@@ -5,26 +5,19 @@ import os
 import pandas as pd
 import sys
 
-if len(sys.argv) != 2 or not (sys.argv[1] == "test" or sys.argv[1] == "validation"):
-    raise Exception("Invalid arguments provided (must use either 'test' or 'validation')")
+LABEL_FILE = "./data/labels.tsv"
+if torch.cuda.is_available():
+    device = torch.device("cuda")      #
+elif torch.backends.mps.is_available():
+    device = torch.device("mps")
+else:
+    device = torch.device("cpu")
 
-mode = sys.argv[1]
-
-LABEL_FILE = "/Users/quinnpatwardhan/School/COMP 395/Final Project/data/labels.tsv"
-device = 'mps'
-MODEL_PATH = "/Users/quinnpatwardhan/School/COMP 395/Final Project/models/2026-11-22_1247pm.pt"
-TEST_DIR = f"/Users/quinnpatwardhan/School/COMP 395/Final Project/data/{mode}"
-IMAGE_SIZE = 48
-
-
-img_labels = pd.read_csv(LABEL_FILE, sep='\t')
-classes = sorted(img_labels.iloc[:, 1].unique())
-class_to_idx = {
-    font: idx for idx, font in enumerate(classes)
-}
+# ALPHABET = list("ABCDEFHIJKLMNOPQRSTUVWXYZabcdefhijklmnopqrstuvwxyz")
+ALPHABET = list("abcdefhijklmnopqrstuvwxyz")
 
 
-def predict_image(model_path, image_path):
+def predict_image(class_to_idx, model_path, image_path, IMAGE_SIZE, n=5):
     model = torch.load(model_path, map_location=device, weights_only=False)
     model.to(device)
     model.eval()
@@ -42,32 +35,78 @@ def predict_image(model_path, image_path):
         outputs = model(image)
         probabilities = torch.softmax(outputs, dim=1)
 
-        predicted_class = outputs.argmax(dim=1).item()
-        confidence = probabilities[0, predicted_class].item()
+        top_probabilities, top_classes = torch.topk(
+            probabilities[0],
+            k=min(n, probabilities.shape[1])
+        )
 
-    return predicted_class, confidence
+    return [
+        (class_idx.item(), confidence.item())
+        for class_idx, confidence in zip(top_classes, top_probabilities)
+    ]
 
+def evaluate_set(label_file_path, dataset, image_size, model_path, print_results, top_n=1):
+    img_labels = pd.read_csv(label_file_path, sep='\t')
+    classes = sorted(img_labels.iloc[:, 1].unique())
+    class_to_idx = {
+        font: idx for idx, font in enumerate(classes)
+    }
+    count_correct = 0
+    total = 0
 
-count_correct = 0
-total = 0
+    TEST_DIR = f"./data/{dataset}"
 
-for file in os.listdir(TEST_DIR):
-    if file.split(".")[-1] != 'png':
-        continue
-    total += 1
-    path = os.path.join(TEST_DIR, file)
-    a = predict_image(MODEL_PATH, path)
-    formatted = file.split("|")[0]
-    formatted = formatted.split("_")[0]
+    for file in os.listdir(TEST_DIR):
+        if file.split(".")[-1] != 'png':
+            continue
+        total += 1
+        path = os.path.join(TEST_DIR, file)
+        a = predict_image(class_to_idx, model_path, path, image_size)
+        formatted = file.split("|")[0]
+        formatted = formatted.split("_")[0]
 
-    if classes[a[0]] == formatted:
-        count_correct += 1
-    else:
-        print("Predicted: " + classes[a[0]])
-        print("Actual: " + file)
-        print("----------------")
+        correct = False
 
+        for i in range(len(a)):
+            class_id = a[i][0]
+            confidence = a[i][1]
+            if i >= top_n:
+                break
+            if classes[class_id] == formatted:
+                count_correct += 1
+                correct = True
+                break
+        if print_results is True and not correct:
+            print("Predicted: " + classes[a[0][0]])
+            print("Actual: " + file)
+            print("----------------")
+    accuracy = count_correct / total * 100
+    if print_results:
+        print(f"Percent Correct: {accuracy}")
+    return accuracy
 
-print("Test Set Accuracy: " + str(count_correct / total * 100) + "%")
-#
-#print(a)
+results = {}
+if __name__ == '__main__':
+    if len(sys.argv) != 3 and len(sys.argv) != 4:
+        raise Exception("Invalid Arguments Provided. Need to supply image_size and model_path")
+
+    top_n = 1
+    if len(sys.argv) == 4:
+        top_n = int(sys.argv[3])
+
+    IMAGE_SIZE = int(sys.argv[1])
+    model_name = sys.argv[2]
+
+    for l in ALPHABET:
+        if l.islower():
+            letter = f"lower_{l}"
+            model_path = f"./models/{model_name}_{l}.pt"
+            r = evaluate_set(f"./data/labels/{letter}.tsv", f"validation/{letter}", IMAGE_SIZE, model_path, False, top_n)
+            results[l] = r
+        else:
+            letter = f"upper_{l}"
+            model_path = f"./models/{model_name}_{l}.pt"
+            r = evaluate_set(f"./data/labels/{letter}.tsv", f"validation/{letter}", IMAGE_SIZE, model_path, False, top_n)
+            results[l] = r
+
+    print(results)
