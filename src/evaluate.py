@@ -13,8 +13,8 @@ elif torch.backends.mps.is_available():
 else:
     device = torch.device("cpu")
 
-# ALPHABET = list("ABCDEFHIJKLMNOPQRSTUVWXYZabcdefhijklmnopqrstuvwxyz")
-ALPHABET = list("abcdefhijklmnopqrstuvwxyz")
+ALPHABET = list("ABCDEFHIJKLMNOPQRSTUVWXYZabcdefhijklmnopqrstuvwxyz")
+# ALPHABET = ["A"]
 
 
 def predict_image(class_to_idx, model_path, image_path, IMAGE_SIZE, n=5):

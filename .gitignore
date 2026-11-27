@@ -4,6 +4,7 @@ data/snapshots/*
 data/tests/*
 data/validation/*
 data/labels.tsv
+data/labels/*
 **/.DS_Store
 models/*
 .venv

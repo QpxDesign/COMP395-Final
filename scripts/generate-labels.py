@@ -1,7 +1,7 @@
 import os
 
-ROOT_DIR = "/Users/quinnpatwardhan/School/COMP 395/Final Project/data/snapshots/"
-OUT = "/Users/quinnpatwardhan/School/COMP 395/Final Project/data/labels/"
+ROOT_DIR = "./data/snapshots/"
+OUT = "./data/labels/"
 
 for folder in os.listdir(ROOT_DIR):
     tsv_data = ""

@@ -1,36 +1,27 @@
 import os
 import pandas as pd
-import torchvision
 from torchvision.io import decode_image
 import torch
 from torch.utils.data import Dataset, DataLoader, Subset
-import matplotlib.pyplot as plt
 import torchvision.transforms as transforms
-import torchvision.transforms.functional as TF
 from sklearn.model_selection import train_test_split
 from utils.evaluate_model import evaluate_model
 from datetime import datetime
 from zoneinfo import ZoneInfo
 import wandb
-import numpy as np
 from architectures.Sample_CNN import CNN
-from architectures.Vision_Transformer import Vision_Transformer
-from utils.visualize_cls_attention import visualize_cls_attention
-from utils.visualize_cnn_attention import visualize_cnn_attention
-from PIL import Image
-from evaluate import evaluate_set
+from utils.FocalLoss import FocalLoss
 
-
-# ALPHABET = ["A", "B", "C"]
-ALPHABET = list("ABCDEFHIJKLMNOPQRSTUVWXYZ")
+#ALPHABET = ["A"]
+ALPHABET = list("ABCDEFHIJKLMNOPQRSTUVWXYZabcdefhijklmnopqrstuvwxyz")
 IMG_DIR = "./data/snapshots"
 MODEL_OUT_DIR = "./models"
-DATASET_DESCRIPTION = "200 (interval=75) images each of 100 fonts"
+DATASET_DESCRIPTION = "200 (random, interval=75) images each of 100 fonts"
 NOTES = ""
 timestamp = datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d_%I%M%p").lower()
 IMAGE_SIZE = 64
 BATCH_SIZE = 64
-num_epochs = 30
+num_epochs = 20
 learning_rate = 0.0006
 weight_decay = 0.001
 kernel_size = 5
@@ -82,7 +73,7 @@ class LetterFontDataset(Dataset):
 
 
 for letter in ALPHABET:
-    label_file_path = f""
+    label_file_path = ""
     d = ""
     if letter.islower():
         label_file_path = f"./data/labels/lower_{letter}.tsv"
@@ -123,9 +114,8 @@ for letter in ALPHABET:
     model = CNN(num_classes, IMAGE_SIZE, kernel_size).to(device)
 
     print(f"Parameters: {sum(p.numel() for p in model.parameters()):,}")
-
-
-    criterion = torch.nn.CrossEntropyLoss()
+    # criterion = torch.nn.CrossEntropyLoss()
+    criterion = FocalLoss(gamma=5.0)
     optimizer = torch.optim.Adam(
         model.parameters(), lr=learning_rate, weight_decay=weight_decay)
 
@@ -143,8 +133,8 @@ for letter in ALPHABET:
                 "learning_rate": learning_rate,
                 "weight_decay": weight_decay,
                 "optimizer": "Adam",
-                "loss": "CrossEntropyLoss",
-                "scheduler": "CosineAnnealingLR",
+                "loss": "FocalLoss(gamma=5.0)",
+                "scheduler": "CrossEntropyLoss",
                 "model": "Sample_CNN",
                 "image_size": IMAGE_SIZE,
                 "dataset": DATASET_DESCRIPTION,

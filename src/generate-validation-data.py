@@ -91,7 +91,7 @@ def render_job(props):
     font = get_random_font(FONT_RESOLUTION)
     formatted_fontname = f"{font.getname()[0].replace(' ', '')}-{font.getname()[1]}"
     OUTPUT_RESOLUTION = 128
-    letter = random.choice(list("ABCDEFHIJKLMNOPQRSTUVWXYZabcdefhijklmnopqrstuvwxyz"))
+    letter = random.choice(ALPHABET)
     # letter = "A"
     font_img = render_text(letter, font, FONT_RESOLUTION)
     font_img_cv2 = cv2.cvtColor(np.array(font_img), cv2.COLOR_RGB2BGR)

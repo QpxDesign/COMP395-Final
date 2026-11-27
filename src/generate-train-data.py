@@ -15,9 +15,9 @@ import os
 # Multi-threaded: 41.639sec for 1000 images = ~0.041639 sec per image
 
 
-MODE = "interval"  # options: 'random'/'interval'
+MODE = "random"  # options: 'random'/'interval'
 IMAGE_OUTPUT_DIR = "./data/snapshots"
-ALPHABET = list("ABCDEFHIJKLMNOPQRSTUVWXYZ")
+ALPHABET = list("ABCDEFHIJKLMNOPQRSTUVWXYZabcdefhijklmnopqrstuvwxyz")
 # ALPHABET = ALPHABET[0:3]
 # ALPHABET = ["A"]
 NUM_SAMPLES = 200  # number of different angles captured per letter per font
