@@ -12,9 +12,7 @@ from utils.filter_fonts import filter_fonts
 import os
 from sys import platform
 
-# Single-threaded: 4.969 total for 10 images = ~0.49 sec per image
-# Multi-threaded: 41.639sec for 1000 images = ~0.041639 sec per image
-
+# use CPU on linux (since for some reason it's way faster)
 if platform == "linux" or platform == "linux2":
     os.environ["VK_DRIVER_FILES"] = "/usr/share/vulkan/icd.d/lvp_icd.json"
     os.environ["EGL_PLATFORM"] = "surfaceless"
@@ -22,9 +20,11 @@ if platform == "linux" or platform == "linux2":
 
 MODE = "random"  # options: 'random'/'interval'
 IMAGE_OUTPUT_DIR = "./data/snapshots"
-# ALPHABET = list("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz")
-# ALPHABET = ALPHABET[0:3]
-ALPHABET = ["g", "G"]
+
+if not os.path.isdir(IMAGE_OUTPUT_DIR):
+    os.makedirs(IMAGE_OUTPUT_DIR)
+
+ALPHABET = list("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz")
 NUM_SAMPLES = 200  # number of different angles captured per letter per font
 interval = 75
 

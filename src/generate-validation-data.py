@@ -15,6 +15,10 @@ fonts = load_fonts(FONT_RESOLUTION)
 ALPHABET = list("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz")
 
 OUT = "./data/validation"
+if not os.path.isdir(OUT):
+    os.makedirs(OUT)
+
+
 NUM_IMAGES_PER_LETTER = 100
 # Another approach might be to just extract bounds/the perspective warp itself
 # and then feed that in my camera, but this seems more complete / direct

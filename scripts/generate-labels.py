@@ -3,6 +3,9 @@ import os
 ROOT_DIR = "./data/snapshots/"
 OUT = "./data/labels/"
 
+if not os.path.isdir(OUT):
+    os.makedirs(OUT)
+
 for folder in os.listdir(ROOT_DIR):
     tsv_data = ""
     folder_path = os.path.join(ROOT_DIR, folder)
