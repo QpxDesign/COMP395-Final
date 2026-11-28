@@ -1,0 +1,50 @@
+\begin{thebibliography}{6}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Li et~al.(2025)Li, Song, Cai, Xiong, Yuan, and
+  Wang]{li2025texturesemanticsvisionlanguagemodels}
+Zhecheng Li, Guoxian Song, Yujun Cai, Zhen Xiong, Junsong Yuan, and Yiwei Wang.
+\newblock Texture or semantics? vision-language models get lost in font
+  recognition, 2025.
+\newblock URL \url{https://arxiv.org/abs/2503.23768}.
+
+\bibitem[Ogloblinsky(2026)]{ogloblinsky2026addartbillboards}
+Vincent Ogloblinsky.
+\newblock Addart billboards: corner-annotated billboard dataset.
+\newblock \url{https://huggingface.co/datasets/vogloblinsky/addart-billboards},
+  2026.
+
+\bibitem[Ray(2026)]{ray2026americans}
+Julie Ray.
+\newblock Americans aren't sold on businesses using ai in advertising.
+\newblock \emph{Gallup News}, August 2026.
+\newblock URL
+  \url{https://news.gallup.com/poll/713222/americans-aren-sold-businesses-using-advertising.aspx}.
+\newblock Accessed: November 28, 2026.
+
+\bibitem[Wang et~al.(2015)Wang, Yang, Jin, Shechtman, Agarwala, Brandt, and
+  Huang]{wang2015deepfontidentifyfontimage}
+Zhangyang Wang, Jianchao Yang, Hailin Jin, Eli Shechtman, Aseem Agarwala,
+  Jonathan Brandt, and Thomas~S. Huang.
+\newblock Deepfont: Identify your font from an image, 2015.
+\newblock URL \url{https://arxiv.org/abs/1507.03196}.
+
+\bibitem[Zhou et~al.(2026)Zhou, Yu, Kang, Fan, Fan, Song, Geng, and
+  Qin]{zhou2026readingneqseeingdiagnosing}
+Heng Zhou, Ao~Yu, Li~Kang, Yuchen Fan, Yutao Fan, Xiufeng Song, Hejia Geng, and
+  Yiran Qin.
+\newblock Reading $\neq$ seeing: Diagnosing and closing the typography gap in
+  vision-language models, 2026.
+\newblock URL \url{https://arxiv.org/abs/2603.08497}.
+
+\bibitem[Zhou et~al.(2018)Zhou, Park, and
+  Koltun]{zhou2018open3dmodernlibrary3d}
+Qian-Yi Zhou, Jaesik Park, and Vladlen Koltun.
+\newblock Open3d: A modern library for 3d data processing, 2018.
+\newblock URL \url{https://arxiv.org/abs/1801.09847}.
+
+\end{thebibliography}
