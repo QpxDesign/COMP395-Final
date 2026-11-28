@@ -12,8 +12,10 @@ import os
 
 FONT_RESOLUTION = 400
 fonts = load_fonts(FONT_RESOLUTION)
-ALPHABET = list("ABCDEFHIJKLMNOPQRSTUVWXYZabcdefhijklmnopqrstuvwxyz")
+ALPHABET = list("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz")
+
 OUT = "./data/validation"
+NUM_IMAGES_PER_LETTER = 100
 # Another approach might be to just extract bounds/the perspective warp itself
 # and then feed that in my camera, but this seems more complete / direct
 
@@ -87,12 +89,11 @@ def render_job(props):
     sample_name = props[2]
     h = props[3]
     w = props[4]
+    letter = props[5]
 
     font = get_random_font(FONT_RESOLUTION)
     formatted_fontname = f"{font.getname()[0].replace(' ', '')}-{font.getname()[1]}"
     OUTPUT_RESOLUTION = 128
-    letter = random.choice(ALPHABET)
-    # letter = "A"
     font_img = render_text(letter, font, FONT_RESOLUTION)
     font_img_cv2 = cv2.cvtColor(np.array(font_img), cv2.COLOR_RGB2BGR)
     font_img_cv2 = cv2.copyMakeBorder(
@@ -141,16 +142,23 @@ def render_job(props):
 
 def create_jobs_from_dataset(ds):
     jobs = []
+    filtered_images = []
+
     for s in ds:
         if 'panels' not in s or len(s['panels']) == 0:
             continue
         if 'image' not in s:
             continue
-        h = s['height']
-        w = s['width']
-        n = s['mask_path'].split("/")[-1].replace(".png", "")
-        a = (s['image'], s['panels'], n, h, w)
-        jobs.append(a)
+        filtered_images.append(s)
+
+    for letter in ALPHABET:
+        elements = random.sample(filtered_images, NUM_IMAGES_PER_LETTER)
+        for element in elements:
+            h = element['height']
+            w = element['width']
+            n = element['mask_path'].split("/")[-1].replace(".png", "")
+            a = (element['image'], element['panels'], n, h, w, letter)
+            jobs.append(a)
     return jobs
 
 
@@ -158,9 +166,7 @@ if __name__ == '__main__':
     jobs = []
     index = 0
     ds = load_dataset("vogloblinsky/addart-billboards")
-    jobs += create_jobs_from_dataset(ds['train'])
-    jobs += create_jobs_from_dataset(ds['test'])
-    jobs += create_jobs_from_dataset(ds['validation'])
+    jobs = create_jobs_from_dataset(ds['train'])
     print(len(jobs))
 
     num_workers = 15

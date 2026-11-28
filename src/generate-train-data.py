@@ -10,16 +10,21 @@ from concurrent.futures import ProcessPoolExecutor
 from utils.open3d_cam import initialize_worker
 from utils.filter_fonts import filter_fonts
 import os
+from sys import platform
 
 # Single-threaded: 4.969 total for 10 images = ~0.49 sec per image
 # Multi-threaded: 41.639sec for 1000 images = ~0.041639 sec per image
 
+if platform == "linux" or platform == "linux2":
+    os.environ["VK_DRIVER_FILES"] = "/usr/share/vulkan/icd.d/lvp_icd.json"
+    os.environ["EGL_PLATFORM"] = "surfaceless"
+
 
 MODE = "random"  # options: 'random'/'interval'
 IMAGE_OUTPUT_DIR = "./data/snapshots"
-ALPHABET = list("ABCDEFHIJKLMNOPQRSTUVWXYZabcdefhijklmnopqrstuvwxyz")
+# ALPHABET = list("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz")
 # ALPHABET = ALPHABET[0:3]
-# ALPHABET = ["A"]
+ALPHABET = ["g", "G"]
 NUM_SAMPLES = 200  # number of different angles captured per letter per font
 interval = 75
 

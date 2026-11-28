@@ -5,7 +5,6 @@ import os
 import pandas as pd
 import sys
 
-LABEL_FILE = "./data/labels.tsv"
 if torch.cuda.is_available():
     device = torch.device("cuda")      #
 elif torch.backends.mps.is_available():
@@ -13,8 +12,8 @@ elif torch.backends.mps.is_available():
 else:
     device = torch.device("cpu")
 
-ALPHABET = list("ABCDEFHIJKLMNOPQRSTUVWXYZabcdefhijklmnopqrstuvwxyz")
-# ALPHABET = ["A"]
+
+ALPHABET = list("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz")
 
 
 def predict_image(class_to_idx, model_path, image_path, IMAGE_SIZE, n=5):
@@ -85,6 +84,7 @@ def evaluate_set(label_file_path, dataset, image_size, model_path, print_results
         print(f"Percent Correct: {accuracy}")
     return accuracy
 
+
 results = {}
 if __name__ == '__main__':
     if len(sys.argv) != 3 and len(sys.argv) != 4:
@@ -100,12 +100,12 @@ if __name__ == '__main__':
     for l in ALPHABET:
         if l.islower():
             letter = f"lower_{l}"
-            model_path = f"./models/{model_name}_{l}.pt"
+            model_path = f"./models/{model_name}-{letter}.pt"
             r = evaluate_set(f"./data/labels/{letter}.tsv", f"validation/{letter}", IMAGE_SIZE, model_path, False, top_n)
             results[l] = r
         else:
             letter = f"upper_{l}"
-            model_path = f"./models/{model_name}_{l}.pt"
+            model_path = f"./models/{model_name}-{letter}.pt"
             r = evaluate_set(f"./data/labels/{letter}.tsv", f"validation/{letter}", IMAGE_SIZE, model_path, False, top_n)
             results[l] = r
 

@@ -12,14 +12,13 @@ import wandb
 from architectures.Sample_CNN import CNN
 from utils.FocalLoss import FocalLoss
 
-#ALPHABET = ["A"]
-ALPHABET = list("ABCDEFHIJKLMNOPQRSTUVWXYZabcdefhijklmnopqrstuvwxyz")
+ALPHABET = list("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz")
 IMG_DIR = "./data/snapshots"
 MODEL_OUT_DIR = "./models"
-DATASET_DESCRIPTION = "200 (random, interval=75) images each of 100 fonts"
+DATASET_DESCRIPTION = "200 (random, interval=30) images each of 100 fonts"
 NOTES = ""
 timestamp = datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d_%I%M%p").lower()
-IMAGE_SIZE = 64
+IMAGE_SIZE = 92
 BATCH_SIZE = 64
 num_epochs = 20
 learning_rate = 0.0006
@@ -75,12 +74,15 @@ class LetterFontDataset(Dataset):
 for letter in ALPHABET:
     label_file_path = ""
     d = ""
+    cased_letter = ""
     if letter.islower():
         label_file_path = f"./data/labels/lower_{letter}.tsv"
+        cased_letter = f"lower_{letter}"
         d = f"{IMG_DIR}/lower_{letter}/"
     else:
         d = f"{IMG_DIR}/upper_{letter}/"
         label_file_path = f"./data/labels/upper_{letter}.tsv"
+        cased_letter = f"upper_{letter}"
     dataset = LetterFontDataset(label_file_path, d)
     train_indices, test_indices = train_test_split(
         range(len(dataset)),
@@ -114,8 +116,7 @@ for letter in ALPHABET:
     model = CNN(num_classes, IMAGE_SIZE, kernel_size).to(device)
 
     print(f"Parameters: {sum(p.numel() for p in model.parameters()):,}")
-    # criterion = torch.nn.CrossEntropyLoss()
-    criterion = FocalLoss(gamma=5.0)
+    criterion = torch.nn.CrossEntropyLoss()
     optimizer = torch.optim.Adam(
         model.parameters(), lr=learning_rate, weight_decay=weight_decay)
 
@@ -133,7 +134,7 @@ for letter in ALPHABET:
                 "learning_rate": learning_rate,
                 "weight_decay": weight_decay,
                 "optimizer": "Adam",
-                "loss": "FocalLoss(gamma=5.0)",
+                "loss": "CrossEntropyLoss",
                 "scheduler": "CrossEntropyLoss",
                 "model": "Sample_CNN",
                 "image_size": IMAGE_SIZE,
@@ -210,7 +211,7 @@ for letter in ALPHABET:
                 metrics["val/acc"] = val_acc
 
         run.log(metrics)
-    path = f"{MODEL_OUT_DIR}/{timestamp}_{letter}.pt"
+    path = f"{MODEL_OUT_DIR}/{timestamp}-{cased_letter}.pt"
     torch.save(model, path)
 
     """
