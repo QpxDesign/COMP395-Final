@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.1)  28 NOV 2026 15:58
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.1)  30 NOV 2026 08:48
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -296,7 +296,11 @@ LaTeX Info: Redefining \cite on input line 694.
 ef
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count312
-) (./main.aux)
+) (./main.aux
+
+LaTeX Warning: Label `fig:chart' multiply defined.
+
+)
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 21.
@@ -317,8 +321,7 @@ LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 21.
 LaTeX Font Info:    ... okay on input line 21.
 LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 21.
 LaTeX Font Info:    ... okay on input line 21.
-
-(/usr/local/texlive/2026basic/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+ (/usr/local/texlive/2026basic/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count313
 \scratchdimen=\dimen177
@@ -369,43 +372,65 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 <chickfila.png, id=41, 458.71375pt x 301.125pt>
 File: chickfila.png Graphic file (type png)
 <use chickfila.png>
-Package pdftex.def Info: chickfila.png  used on input line 30.
+Package pdftex.def Info: chickfila.png  used on input line 31.
 (pdftex.def)             Requested size: 227.62204pt x 149.4226pt.
  [1
 
 {/usr/local/texlive/2026basic/texmf-var/fonts/map/pdftex/updmap/pdftex.map} <./
-chickfila.png>] [2]
-<diagram.png, id=77, 1164.85187pt x 449.17813pt>
+chickfila.png>] [2] [3]
+<diagram.png, id=86, 1164.85187pt x 449.17813pt>
 File: diagram.png Graphic file (type png)
 <use diagram.png>
-Package pdftex.def Info: diagram.png  used on input line 61.
+Package pdftex.def Info: diagram.png  used on input line 62.
 (pdftex.def)             Requested size: 227.62204pt x 87.77101pt.
 
+Underfull \hbox (badness 1038) in paragraph at lines 69--70
+\T1/cmtt/m/n/10 vogloblinsky/addart-billboards \T1/cmr/m/n/10 ([]Ogloblin-sky[]
+, []2026[]), a dataset of 744
+ []
 
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[3]
 <chart-1.png, id=89, 582.175pt x 212.795pt>
 File: chart-1.png Graphic file (type png)
 <use chart-1.png>
-Package pdftex.def Info: chart-1.png  used on input line 71.
+Package pdftex.def Info: chart-1.png  used on input line 73.
 (pdftex.def)             Requested size: 227.62204pt x 83.19751pt.
- [4 <./diagram.png> <./chart-1.png>] (./main.bbl) [5] (./main.aux)
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+<train-curve.png, id=90, 751.30687pt x 306.64563pt>
+File: train-curve.png Graphic file (type png)
+<use train-curve.png>
+Package pdftex.def Info: train-curve.png  used on input line 80.
+(pdftex.def)             Requested size: 227.62204pt x 92.90211pt.
+<val-curve.png, id=91, 745.28438pt x 298.11375pt>
+File: val-curve.png Graphic file (type png)
+<use val-curve.png>
+Package pdftex.def Info: val-curve.png  used on input line 81.
+(pdftex.def)             Requested size: 227.62204pt x 91.0451pt.
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[4 <./diagram.png>] (./main.bbl [5 <./chart-1.png> <./train-curve.png> <./val-c
+urve.png>]) [6] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
+
+
+LaTeX Warning: There were multiply-defined labels.
+
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: C4B210776FCB5B05EBBF5132CD36F408;946.
  ) 
 Here is how much of TeX's memory you used:
- 10425 strings out of 469006
- 156984 string characters out of 5454814
- 565302 words of memory out of 5000000
- 38968 multiletter control sequences out of 15000+600000
+ 10450 strings out of 469006
+ 157442 string characters out of 5454814
+ 565370 words of memory out of 5000000
+ 38990 multiletter control sequences out of 15000+600000
  639991 words of font info for 75 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
- 75i,6n,79p,1547b,453s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,6n,79p,1904b,555s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </Users/quinnpatwardhan/Library/texlive/2026basic/texmf-var/fonts/pk/ljfour/
 jknappen/ec/ectt1000.600pk> </Users/quinnpatwardhan/Library/texlive/2026basic/t
 exmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1200.600pk> </Users/quinnpatwardhan/Li
@@ -420,11 +445,12 @@ rs/quinnpatwardhan/Library/texlive/2026basic/texmf-var/fonts/pk/ljfour/jknappen
 -dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026basic/t
 exmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026basi
 c/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026ba
-sic/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on main.pdf (5 pages, 1014858 bytes).
+sic/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/20
+26basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb>
+Output written on main.pdf (6 pages, 1249939 bytes).
 PDF statistics:
- 415 PDF objects out of 1000 (max. 8388607)
- 137 compressed objects within 2 object streams
- 24 named destinations out of 1000 (max. 500000)
- 88 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 432 PDF objects out of 1000 (max. 8388607)
+ 146 compressed objects within 2 object streams
+ 27 named destinations out of 1000 (max. 500000)
+ 98 words of extra memory for PDF output out of 10000 (max. 10000000)
 
