@@ -57,7 +57,7 @@ I've provided my best model in the repo (`2026-11-27_0909pm`)
 ### Results Summary
 
 This is for my best model, `2026-11-27_0909pm`, with 100 randomly-chosen validation images per letter:
-![Results Graph](/img/chart.png)
+![Results Graph](/img/chart-1.png)
 
 ### AI Usage Log
 
